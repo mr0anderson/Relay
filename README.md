@@ -20,4 +20,4 @@ Also, token limitations can be set for each module.
 
 Most modules have custom functionality and settings relevant for that task.
 
-For advanced users, the app can also connect to Codex to allow the use of software such as Blender or Krita directly on your computer (at user's own discretion of course).
+For advanced users, the app can also connect to Codex to allow the use of software such as Blender or Krita directly on your computer (at user's own discretion of course). In addition, you can create a direct connection with Blender and FFPMEG via settings for animation and video workflows.
