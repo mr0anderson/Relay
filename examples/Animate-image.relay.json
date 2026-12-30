@@ -1,0 +1,155 @@
+{
+  "format": 2,
+  "id": "5c272dec-d88d-453a-a96f-c75b4fda08e6",
+  "title": "Animate an image · ComfyUI",
+  "goal": "Preserve the subject and composition. Introduce gentle movement in the surroundings without changing the subject’s identity.",
+  "steps": [
+    {
+      "media": "inputs",
+      "id": "bac4543d-885c-4bda-89a7-f1fe1f9bbdc8",
+      "name": "Choose a reference",
+      "engine": "video",
+      "preset": "media-files",
+      "requires": "Media files",
+      "fields": [],
+      "instructions": "Select one PNG, JPEG or WebP image to animate.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    },
+    {
+      "media": "comfy",
+      "id": "885d3da2-be2f-448a-ac91-0a3854816d0d",
+      "name": "Animate the reference",
+      "engine": "video",
+      "preset": "video",
+      "requires": "ComfyUI",
+      "fields": [
+        {
+          "key": "mode",
+          "label": "Input",
+          "value": "Image to video",
+          "options": [
+            "Text to video",
+            "Image to video",
+            "First and last frames"
+          ]
+        },
+        {
+          "key": "model",
+          "label": "Video model",
+          "value": "Auto",
+          "options": [
+            "Auto",
+            "Wan 2.2 5B",
+            "Wan 2.2 14B T2V",
+            "Wan 2.2 14B I2V"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Duration in seconds",
+          "value": "5",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "key": "aspect",
+          "label": "Aspect ratio",
+          "value": "16:9",
+          "options": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3"
+          ]
+        },
+        {
+          "key": "resolution",
+          "label": "Resolution",
+          "value": "Standard",
+          "options": [
+            "Standard",
+            "High"
+          ]
+        },
+        {
+          "key": "fps",
+          "label": "Frames per second",
+          "value": "16",
+          "options": [
+            "16",
+            "24",
+            "25",
+            "30",
+            "12",
+            "8"
+          ]
+        },
+        {
+          "key": "motion",
+          "label": "Camera movement",
+          "value": "Very slow camera drift, no cuts"
+        },
+        {
+          "key": "style",
+          "label": "Visual style",
+          "value": "Follow the brief"
+        },
+        {
+          "key": "format",
+          "label": "Output format",
+          "value": "MP4",
+          "options": [
+            "MP4",
+            "WebM"
+          ]
+        }
+      ],
+      "instructions": "{{goal}}",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [
+        "bac4543d-885c-4bda-89a7-f1fe1f9bbdc8"
+      ],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "format": 2,
+  "id": "952759b4-0f33-4a1b-9bbf-50409fd3abad",
+  "title": "Two shots and a crossfade",
+  "goal": "A white lighthouse with a copper lantern on a rocky coast at blue hour. The beacon casts warm light through coastal mist.",
+  "steps": [
+    {
+      "media": "comfy",
+      "id": "1fe9d7c6-c2c5-4c63-8447-2d216e121e4d",
+      "name": "01 · Wide view",
+      "engine": "video",
+      "preset": "video",
+      "requires": "ComfyUI",
+      "fields": [
+        {
+          "key": "mode",
+          "label": "Input",
+          "value": "Text to video",
+          "options": [
+            "Text to video",
+            "Image to video",
+            "First and last frames"
+          ]
+        },
+        {
+          "key": "model",
+          "label": "Video model",
+          "value": "Auto",
+          "options": [
+            "Auto",
+            "Wan 2.2 5B",
+            "Wan 2.2 14B T2V",
+            "Wan 2.2 14B I2V"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Duration in seconds",
+          "value": "4",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "key": "aspect",
+          "label": "Aspect ratio",
+          "value": "16:9",
+          "options": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3"
+          ]
+        },
+        {
+          "key": "resolution",
+          "label": "Resolution",
+          "value": "Standard",
+          "options": [
+            "Standard",
+            "High"
+          ]
+        },
+        {
+          "key": "fps",
+          "label": "Frames per second",
+          "value": "24",
+          "options": [
+            "16",
+            "24",
+            "25",
+            "30",
+            "12",
+            "8"
+          ]
+        },
+        {
+          "key": "motion",
+          "label": "Camera movement",
+          "value": "Slow, steady lateral tracking shot from the sea toward the cliff"
+        },
+        {
+          "key": "style",
+          "label": "Visual style",
+          "value": "Natural soft light, muted blue and ochre tones, gentle sea mist"
+        },
+        {
+          "key": "format",
+          "label": "Output format",
+          "value": "MP4",
+          "options": [
+            "MP4",
+            "WebM"
+          ]
+        }
+      ],
+      "instructions": "{{goal}}\nWide view from the headland. A wave breaks at the foot of the cliff while the lighthouse beam crosses the frame.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    },
+    {
+      "media": "comfy",
+      "id": "d288dac7-2065-44c9-870d-4a206c29b6c9",
+      "name": "02 · Lantern detail",
+      "engine": "video",
+      "preset": "video",
+      "requires": "ComfyUI",
+      "fields": [
+        {
+          "key": "mode",
+          "label": "Input",
+          "value": "Text to video",
+          "options": [
+            "Text to video",
+            "Image to video",
+            "First and last frames"
+          ]
+        },
+        {
+          "key": "model",
+          "label": "Video model",
+          "value": "Auto",
+          "options": [
+            "Auto",
+            "Wan 2.2 5B",
+            "Wan 2.2 14B T2V",
+            "Wan 2.2 14B I2V"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Duration in seconds",
+          "value": "4",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "key": "aspect",
+          "label": "Aspect ratio",
+          "value": "16:9",
+          "options": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3"
+          ]
+        },
+        {
+          "key": "resolution",
+          "label": "Resolution",
+          "value": "Standard",
+          "options": [
+            "Standard",
+            "High"
+          ]
+        },
+        {
+          "key": "fps",
+          "label": "Frames per second",
+          "value": "24",
+          "options": [
+            "16",
+            "24",
+            "25",
+            "30",
+            "12",
+            "8"
+          ]
+        },
+        {
+          "key": "motion",
+          "label": "Camera movement",
+          "value": "Slow arc around the glass lantern"
+        },
+        {
+          "key": "style",
+          "label": "Visual style",
+          "value": "Natural soft light, muted blue and ochre tones, gentle sea mist"
+        },
+        {
+          "key": "format",
+          "label": "Output format",
+          "value": "MP4",
+          "options": [
+            "MP4",
+            "WebM"
+          ]
+        }
+      ],
+      "instructions": "{{goal}}\nA close view of the glass lantern at the top of the lighthouse. A golden beam glides past the camera and fades into the mist.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    },
+    {
+      "media": "ffmpeg",
+      "id": "e5928fae-1834-44d6-868c-bd85212a0fb3",
+      "name": "03 · Join both shots",
+      "engine": "video",
+      "preset": "video-editor",
+      "requires": "FFmpeg",
+      "fields": [
+        {
+          "key": "resolution",
+          "label": "Canvas size",
+          "value": "1280 × 720",
+          "options": [
+            "Source",
+            "1280 × 720",
+            "1920 × 1080",
+            "2560 × 1440",
+            "3840 × 2160",
+            "5120 × 2880",
+            "720 × 1280",
+            "1080 × 1920",
+            "2160 × 3840",
+            "1080 × 1080"
+          ]
+        },
+        {
+          "key": "fps",
+          "label": "Frames per second",
+          "value": "24",
+          "options": [
+            "24",
+            "25",
+            "30",
+            "50",
+            "60"
+          ]
+        },
+        {
+          "key": "transition",
+          "label": "Transition",
+          "value": "Crossfade",
+          "options": [
+            "Cut",
+            "Crossfade"
+          ]
+        },
+        {
+          "key": "fade",
+          "label": "Crossfade length (seconds)",
+          "value": "0.5"
+        },
+        {
+          "key": "audio",
+          "label": "Sound",
+          "value": "Mute",
+          "options": [
+            "Keep clip audio",
+            "Mute",
+            "Use first audio file",
+            "Mix first audio file"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Maximum seconds (0 for full length)",
+          "value": "0"
+        },
+        {
+          "key": "format",
+          "label": "Output format",
+          "value": "MP4",
+          "options": [
+            "MP4",
+            "MOV",
+            "WebM"
+          ]
+        }
+      ],
+      "instructions": "Dissolve from the wide shot to the lantern. Adjust the transition in Settings.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [
+        "1fe9d7c6-c2c5-4c63-8447-2d216e121e4d",
+        "d288dac7-2065-44c9-870d-4a206c29b6c9"
+      ],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    }
+  ]
+}

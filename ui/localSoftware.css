@@ -1,0 +1,53 @@
+.localSoftware{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:20px;scroll-margin-block:16px}
+.localSoftware:focus,.softwareRow:focus{outline:none}
+.localSoftware:focus-visible,.softwareRow:focus-visible{outline:2px solid #65bfad;outline-offset:3px}
+.softwareList{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.softwareRow{display:grid;grid-template-columns:clamp(174px,17%,214px) minmax(0,1fr);align-items:start;gap:14px;padding:13px 15px;border:1px solid #dfe9eb;border-radius:11px;background:#f8fafb;scroll-margin-block:18px}
+.softwareRow:focus-within{border-color:#9bbeb6}
+.softwareIdentity{display:flex;align-items:center;gap:10px}
+.softwareIdentity label[for]{font-size:16px;font-weight:650;cursor:text;line-height:1.35}
+.softwareIdentity small{display:block;font-size:12px}
+.softwareGlyph{display:grid;place-items:center;flex:none;border-radius:9px;width:36px;height:36px;background:#e0f3ed;color:#006b5d}
+.softwareGlyph svg{width:20px;height:20px}
+.softwareRow[data-software="comfy"] .softwareGlyph{color:#7146aa;background:#eee8fa}
+.softwareRow[data-software="ffmpeg"] .softwareGlyph{color:#346392;background:#e0edfc}
+.softwareFields{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.localControls{display:flex;align-items:center;gap:8px;min-width:0}
+.localControls input:not([type=checkbox]),.localControls select{font-size:14px;height:38px;padding:7px 10px;border-color:#cbdadc}
+.localControls input:not([type=checkbox]){flex:1}
+.localControls input:not(:focus){text-overflow:ellipsis}
+.localControls select{width:clamp(154px,22%,232px);padding-right:7px}
+.localControls button{flex-shrink:0;min-height:38px;font-size:13px;padding:7px 12px}
+.localControls button svg{width:16px;height:16px}
+.softwareMeta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.softwareMeta .tag{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;padding:3px 9px}
+.softwareMeta .softwareHint{flex:1 1 270px;line-height:1.45;overflow-wrap:anywhere}
+.softwareMeta .ghost{margin-left:auto;min-height:24px;padding:2px 6px}
+.softwareFields p{font-size:13px;font-weight:550;color:var(--green);overflow-wrap:anywhere}
+.softwareFields .localError{color:var(--red)}
+.softwareModels{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:13px;padding:9px 11px;background:#fff3dc;color:#704817;border-radius:8px;overflow-wrap:anywhere}
+.softwareModels span{flex:1 1 335px;min-width:0}
+.softwareModels a{font-weight:600;white-space:nowrap}
+.softwareModels svg{width:13px;height:13px}
+.softwareNote{display:flex;align-items:flex-start;gap:7px}
+.softwareNote svg{width:16px;height:16px;margin-block-start:2px}
+@media(max-width:945px){
+ .softwareRow{grid-template-columns:minmax(0,1fr);gap:9px;padding:12px}
+ .softwareIdentity label[for],.softwareIdentity small{display:inline}
+ .softwareIdentity small{margin-left:9px;font-size:13px}
+ .softwareGlyph{width:30px;height:30px}
+ .softwareGlyph svg{width:18px;height:18px}
+}
+@media(max-width:740px){
+ .localControls{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .localControls input:not([type=checkbox]),.localControls select{grid-column:1/-1;width:100%}
+ .localControls button:only-of-type{grid-column:1/-1}
+ .softwareMeta .softwareHint{order:1;flex-basis:100%}
+ .softwareMeta .ghost{margin-left:0}
+}
+@media(max-width:435px){
+ .localControls{grid-template-columns:minmax(0,1fr)}
+ .localControls button{width:100%}
+ .softwareIdentity label[for],.softwareIdentity small{display:block;margin-left:0}
+ .softwareMeta .ghost{padding-left:0}
+}

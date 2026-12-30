@@ -1,0 +1,16 @@
+IMPORTS
+KERNEL32.CloseHandle
+KERNEL32.CreateProcessW
+KERNEL32.ExitProcess
+KERNEL32.FreeLibrary
+KERNEL32.GetExitCodeProcess
+KERNEL32.GetFileAttributesW
+KERNEL32.GetModuleFileNameW
+KERNEL32.GetProcAddress
+KERNEL32.LoadLibraryExW
+KERNEL32.SetConsoleTitleW
+KERNEL32.SetEnvironmentVariableW
+KERNEL32.WaitForSingleObject
+SHELL32.SHGetKnownFolderPath
+OLE32.CoTaskMemFree
+USER32.MessageBoxW

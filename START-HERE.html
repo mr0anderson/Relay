@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Studio · Windows setup</title>
+<link rel="icon" href="ui/icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#142c3d;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+header{background:#132333;color:white;padding:19px 0}main,.box{width:min(920px,92%);margin:auto}.box{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:650}.box small{font-size:13px;font-weight:500;letter-spacing:1px;color:#9be0ca;margin-left:auto}
+main{padding:40px 0 60px}h1,h2,h3{line-height:1.28;margin:0 0 14px;letter-spacing:-.4px}h1{font-size:34px}h2{font-size:23px}h3{font-size:17px;margin-top:22px}
+p{margin:8px 0 14px}a{color:#00695e;font-weight:600;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin:18px 0 24px}
+section{margin:18px 0;background:white;border-radius:14px;padding:27px;border:1px solid #d6e0e2}
+span{display:inline-block;font-size:13px;color:#00695e;font-weight:700;letter-spacing:1.2px;margin-bottom:8px}
+li{padding-bottom:8px}ol,ul{padding-left:22px}code{font:14px/1.6 Consolas,monospace;background:#eff5f5;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#132333;color:white;padding:13px 15px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+.note{padding:15px 18px;background:#eaf7f3;border-radius:9px;color:#26564e;font-size:15px}.caution{color:#784916;background:#fff3dd}
+td,th{padding:10px 8px;vertical-align:top;text-align:left;border-bottom:1px solid #e1e9ea}th{color:#00695e}table{border-collapse:collapse;font-size:15px}tr td:first-child{width:26%;font-weight:600}
+summary{font-size:17px;font-weight:600;cursor:pointer;margin:14px 0}details{border-bottom:1px solid #e1e9ea}footer{font-size:14px;color:#526773}
+kbd{font:600 .91em "Segoe UI",sans-serif;border:1px solid #ccdada;border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#f8fafb}
+.topic small{font-size:14px;color:#526773;font-weight:400}.topic summary:hover,.topic[open] summary{color:#00695e}.topic dl{margin:0 0 16px}.topic dl div{display:grid;grid-template-columns:30% auto;gap:14px;padding:13px 10px;border-top:1px solid #e6eeee;break-inside:avoid}
+.topic dl div:nth-child(odd){background:#f6faf9}.topic dt{font-weight:600}.topic dd{margin:0}.topic dl small{display:block;color:#546873;margin-top:3px;line-height:1.45}
+section,details,h3{scroll-margin-top:15px}
+nav{gap:7px 21px;font-size:15px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:17px 0}
+.routes>div{background:#f4f9f8;border:1px solid #d5e6e3;border-radius:10px;padding:13px 15px}
+.routes p{font-size:15px;margin:4px 0 0}
+.routes>div>b{color:#00695e;font-size:17px}
+.videoGuide h3{margin-top:24px;padding-top:20px;border-top:1px solid #dbe6e7;font-size:20px}
+.videoGuide details{border:0;background:#f5f8fa;border-radius:9px;padding:13px 16px}
+.videoGuide details summary{margin:0;color:#00695e;font-size:16px}
+.videoGuide details p{font-size:15px}
+.videoGuide details ul{font-size:15px}
+.videoGuide details p:last-child{margin-bottom:0}
+.videoGuide a{overflow-wrap:anywhere}
+#roles h2{margin-bottom:6px}#roles p{font-size:15px}
+@media(max-width:620px){section{padding:18px}.topic dl div{grid-template-columns:1fr;gap:6px}.topic dt small{display:inline;margin-left:10px}.box{font-size:17px}.box small{font-size:11px}}
+</style></head>
+<body><header><div class="box"><img width="40" height="40" src="ui/icon.svg" alt="">Relay Studio<small>WINDOWS x64 &nbsp; / &nbsp; 4.4</small></div></header>
+<main><h1>Turn a task into an editable workflow</h1>
+<p>Start with a description, use individual presets or build a workflow from scratch. Review every agent, connection and branch before you run anything.</p>
+<nav><a href="#open">Open the app</a><a href="#connect">Connect an account</a><a href="#video">Video quick start</a><a href="#comfy">ComfyUI</a><a href="#media-files">Media files</a><a href="#ffmpeg">FFmpeg</a><a href="#video-api">Video APIs</a><a href="#blender">Blender</a><a href="#direct-codex">Codex software access</a><a href="#generate">Generate a workflow</a><a href="#presets">Agent library</a><a href="#roles">All 82 agents</a><a href="#controls">Workflow controls</a><a href="#build">Build and run</a><a href="#results">Open results</a><a href="#tools">Add tools</a><a href="#custom-video">Custom video tools</a><a href="#data">Local data</a><a href="#help">Troubleshooting</a></nav>
+<section id="open"><span>01 &nbsp; / &nbsp; SETUP</span><h2>Open Relay Studio</h2>
+<p class="note"><b>Upgrading?</b> Finish your work and use <b>? → Quit app</b> in the old version. Back up <code>%LOCALAPPDATA%&#92;RelayStudio</code> and extract version 4.4 into a new folder. It reopens your existing library. Workflows from versions 2 through 4.3 retain their links. Your saved tool descriptions stay in place. Relay also backs up version 1 data before conversion. Use one version at a time. Keep older builds away from updated designs because they may drop unfamiliar fields and agents.</p>
+<ol><li>On Windows x64, right-click the ZIP and choose <b>Extract All</b>. Keep the entire folder together in a location you control.</li>
+<li>Install the <a href="https://nodejs.org/en/download/">Node.js LTS Windows x64 installer</a> if needed. The launcher expects version 22 or later in the standard Program Files location. No other packages are needed for the editor.</li>
+<li>Double-click <b>Relay Studio.exe</b>. A console and an Edge app window open. Keep the console open. If the editor does not appear, paste the private local link printed in the console into Edge. Do not share that link.</li></ol>
+<p>New in 4.4 · <a href="#video">Generate and edit videos</a> with built-in ComfyUI, FFmpeg and cloud connections. You can also use <a href="#blender">Blender</a> to build a 3D scene.</p>
+<p>New workspaces start with a task description. You can also choose <b>Start from scratch</b>, <b>Browse agents</b> or <b>Import workflow</b>. Existing designs reopen in the editor. Click the Relay Studio name at the top left to return to the start screen.</p>
+<p class="note">This release is unsigned. If you prefer to run the included source or have a custom Node installation, open Command Prompt in the extracted folder and enter <code>node studio.mjs</code>. Follow any software policies on your PC.</p>
+</section>
+<section id="connect"><span>02 &nbsp; / &nbsp; CONNECTIONS</span><h2>Choose how each agent runs</h2>
+<h3>Use ChatGPT through Codex</h3>
+<p>For an eligible ChatGPT account, install the current official Codex CLI. Open <b>Command Prompt</b> after installing Node.js and run this once.</p>
+<pre><code>npm install -g @openai/codex@latest</code></pre>
+<p>In Relay Studio, open <b>Connections → Check connection → Sign in with ChatGPT</b>. Finish in your browser and check that the status says ChatGPT. Codex manages its own sign-in. If the browser does not open, enter <code>codex login</code> in Command Prompt. Use <code>codex login status</code> to check which account type is active. A CLI signed in with an API key uses API billing.</p>
+<p>Select <b>Codex</b> in the agent’s <b>Run with</b> field. Leave Model blank for the CLI default or choose an available model ID. Check <code>/model</code> in an interactive Codex session if unsure. Relay starts each CLI agent automatically when its turn arrives.</p>
+<p><a href="https://developers.openai.com/codex/auth/">Sign-in options</a> · <a href="https://developers.openai.com/codex/windows/">Windows sandbox</a> · <a href="https://developers.openai.com/codex/noninteractive/">Non-interactive execution</a></p>
+<h3>Choose an API provider</h3>
+<p>Open <b>Connections → API providers</b>. Relay supports OpenAI, Anthropic (Claude), Google Gemini, xAI (Grok), DeepSeek, Mistral AI, OpenRouter and Ollama Cloud. You can also use an Ollama server on this PC.</p>
+<ol>
+<li>Paste the key from your provider in the matching private field and click <b>Save</b>. You can save several keys during a session. Saving a key makes no external request. For OpenAI, you can obtain a key from <a href="https://platform.openai.com/api-keys">OpenAI Platform</a> or set <code>OPENAI_API_KEY</code> before launching.</li>
+<li>Check one provider. Selecting another clears the first check. A key pasted just before you check a provider is saved for this session. Unchecking the selected provider disables API planning and the steps that depend on this selection. Use the × beside a stored key to forget it. Clearing an active key also unchecks its provider.</li>
+<li>Click <b>Load models</b> to request the selected account’s model list, then choose a compatible text model in <b>Default model</b>. You can also type the exact model ID and press Enter. For <b>Ollama local server</b>, start the server on this PC, choose a locally installed model and leave the cloud provider unchecked. Relay sends these requests to <code>127.0.0.1:11434</code> without a key. The server and chosen model determine whether work stays on your computer.</li>
+<li>In the builder, check <b>Run with</b> and <b>Model</b> for each agent. New blank agents and general text presets use the selected provider. You can choose a model within that provider per agent. Existing Codex agents keep using Codex. <b>Run workflow</b> lists the actual provider and models before you click <b>Start run</b>.</li>
+</ol>
+<p><b>What changes when you switch?</b> API planning, API text agents and requested revisions use the checked provider. Steps saved for a different provider use the new provider’s default model. Switching back restores their original settings unless you edited the model. Codex, local processing, human steps and standalone connected tools have independent settings. Finish any active generation or run before switching.</p>
+<p>The selected text provider and each default model are remembered on this PC. Keys entered in Connections stay in memory until you quit the app. You will need to re-enter those keys in your next session. Never put keys in prompts, model IDs or workflow files.</p>
+<p><b>Feature compatibility.</b> Only the OpenAI API connection enables Relay’s built-in API web search, attached function tools and image generation. Choose a compatible model. The other providers here support text. Cloud video uses separate keys under <a href="#video-api">Video APIs</a>. For an incompatible agent, review the warning, switch providers, disable the agent or move the operation into a separate connected tool step. Relay checks before running and never switches API providers automatically during a run.</p>
+<p class="note caution">Your provider may charge for API usage. Check its rates and limits. See <a href="https://openai.com/api/pricing/">OpenAI pricing</a> for OpenAI requests. The <a href="#controls">Budget controller</a> checks reported usage at a point in the workflow. It cannot cap provider charges. A token limit applies per API response. Tool calls can trigger more requests. Parallel agents can incur charges at the same time. Review all enabled steps before starting.</p>
+<h3>Work without an account</h3>
+<p>Try <b>Import workflow</b> with <a href="examples/Decision-review.relay.json">Decision-review.relay.json</a> in the <code>examples</code> folder. Choose <b>Run workflow → Start run</b>. Enter a proposal, respond to the two parallel questions, then record your decision. In <b>Final</b>, download the ZIP with your notes. All steps run locally.</p>
+<p>Select <b>Human input</b> for one or more steps. Your instructions become questions in Runs. Each response becomes an output that later steps can use. An entire workflow of human steps requires no model connection.</p>
+</section>
+<section class="videoGuide" id="video"><span>NEW IN 4.4 &nbsp; / &nbsp; VIDEO</span><h2>Make a clip or assemble a finished edit</h2>
+<p>Choose only the connection you need. The ZIP includes the adapters. Install local applications and model files separately. You can run the built-in ComfyUI and FFmpeg steps without an AI account.</p>
+<div class="routes">
+<div><b>Generate video</b><p>Turn text or an image into a short clip. In <b>Setup → Video engine</b>, choose <a href="#comfy">ComfyUI</a> on this PC or a <a href="#video-api">video API</a>.</p></div>
+<div><b>Video editor</b><p>Join, resize or mix existing clips. Select <a href="#ffmpeg">FFmpeg</a> in <b>Setup → Editing engine</b>. Use <b>Settings</b> to control the edit.</p></div>
+</div>
+<p><b>Start from an example.</b> Use <b>Import workflow</b> to open a file from <code>examples</code>. Choose <a href="examples/ComfyUI-shot.relay.json">ComfyUI-shot.relay.json</a> for one shot, <a href="examples/Animate-image.relay.json">Animate-image.relay.json</a> for a reference image, <a href="examples/FFmpeg-edit.relay.json">FFmpeg-edit.relay.json</a> for an edit or <a href="examples/Video-studio.relay.json">Video-studio.relay.json</a> to combine steps. Importing opens an editable draft.</p>
+<p>Select <b>Run workflow → Start run</b>. Review each generation or edit in <b>Runs → Activity</b>. Check the destination, exact settings and any listed inputs before approving. Relay tracks the job and saves completed clips under <b>Final → Files &amp; links</b>.</p>
+
+<h3 id="comfy">Connect ComfyUI</h3>
+<ol>
+<li>Install <a href="https://comfy.org/download">Comfy Desktop</a> for Windows, or use your existing ComfyUI installation. Start a <b>local</b> build and leave its server running. In ComfyUI’s template library, search for <b>Wan 2.2 5B</b>. Install the model files listed by the template.</li>
+<li>Open <b>Connections → Local software</b>. Relay looks for a running server at <code>http://127.0.0.1:8000</code> and <code>http://127.0.0.1:8188</code>. If needed, click <b>Scan again</b> or enter the HTTP address and port shown by your local build. Leave off page paths and credentials.</li>
+<li>Click <b>Test connection</b>. Check the reported device, available video memory and compatible models. If the badge says <b>Model needed</b>, install the listed files or update ComfyUI for missing nodes. Restart the local build and test again. A connection check does not generate a video or verify available render capacity.</li>
+<li>Add <b>Generate video</b>. Start with <b>Text to video</b>, <b>Auto</b>, <b>Standard</b> and a short duration. Describe the subject, setting and action. Set camera movement, style, aspect ratio, frame rate and duration in <b>Settings</b>. To use just the preceding agent’s shot description as the prompt, enter <code>{{last}}</code>. Relay shows the actual dimensions before queuing. Choose MP4 or WebM if supported.</li>
+</ol>
+<details><summary>Which Wan model and files do I need?</summary>
+<p><b>Auto</b> chooses a compatible installed model, preferring 5B for text and single-image shots. For local generation, choose 1–10 seconds. Higher resolution, longer duration and higher frame rate increase memory demand.</p>
+<ul>
+<li><b>Wan 2.2 5B</b> accepts text or one image. In your active ComfyUI build’s <code>models</code> folder, place <code>wan2.2_ti2v_5B_fp16.safetensors</code> in <code>diffusion_models</code>, <code>wan2.2_vae.safetensors</code> in <code>vae</code> and <code>umt5_xxl_fp8_e4m3fn_scaled.safetensors</code> in <code>text_encoders</code>.</li>
+<li><b>Wan 2.2 14B</b> has separate templates. Choose <b>T2V</b> for text or <b>I2V</b> for image input. Install both the high-noise and low-noise files for the same mode in <code>diffusion_models</code>, the template’s <code>wan_2.1_vae.safetensors</code> in <code>vae</code> and the UMT5 text encoder above. <b>First and last frames</b> needs 14B I2V and the compatible first/last-frame nodes.</li>
+</ul>
+<p>Use the <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2">official Wan 2.2 guide</a> for download links and folder layouts. Relay builds its own workflow with supported native nodes. The template helps you obtain the required files.</p>
+</details>
+
+<h3 id="media-files">Supply pictures, clips and sound</h3>
+<p>Route files already created by earlier agents, or click <b>Setup → Add media files</b> to insert a <b>Media files</b> step. Select your files when prompted in Runs and choose <b>Copy and continue</b>. Relay copies them into this run in filename order. Number them <code>01</code>, <code>02</code>, <code>03</code> to control the sequence. Each input step accepts up to 25 files, 1 GiB per file and 4 GiB total.</p>
+<p>Use <b>Routing</b> to choose which earlier results reach each step. <b>Image to video</b> uses the first eligible PNG, JPEG or WebP image. <b>First and last frames</b> uses the first and last eligible images. Maximum size per image is 32 MiB for ComfyUI, 12 MiB for Gemini Omni and 5 MiB for LTX. Use actual image files. <code>{{files}}</code> inserts attached text only.</p>
+
+<h3 id="ffmpeg">Connect FFmpeg</h3>
+<ol>
+<li>Follow the Windows build links on the <a href="https://ffmpeg.org/download.html">FFmpeg download page</a>. Extract a full Windows x64 build to a permanent local folder. Keep <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> together in its <code>bin</code> folder.</li>
+<li>Open <b>Connections → Local software</b>. Choose the detected copy, or click <b>Browse…</b> and select <code>ffmpeg.exe</code>. Click <b>Test connection</b>. Relay checks both programs and requires libx264 and AAC. WebM also needs libvpx-vp9 and libopus.</li>
+<li>Add <b>Video editor</b>. Route up to 24 MP4, M4V, MOV, WebM or MKV clips to it. Relay orders them by agent number, then filename. Verify that order in Runs. For larger projects, assemble groups first and route just those edits to the final step.</li>
+<li>Choose the canvas size and frame rate. <b>Source</b> uses the first clip’s size. Relay fits each clip and pads unused space. Choose a cut or a 0.1–5 second crossfade. Set maximum seconds to <code>0</code> to keep the full edit. Export MP4, MOV or WebM.</li>
+</ol>
+<p><b>Sound</b> lets you keep the original audio, mute it, replace it with the first routed audio file or mix that track with the clips. Use an audio file such as WAV, MP3 or M4A. Use <b>Settings</b> for the edit. <b>Editing notes</b> are for your reference.</p>
+
+<h3 id="video-api">Use a video API</h3>
+<p>Expand <b>Connections → Video APIs</b>. Save the appropriate key for this session, then select that service in <b>Generate video → Setup → Video engine</b>. This selection is independent of your text provider. An OpenAI key or Codex sign-in alone cannot authorize either service.</p>
+<ul>
+<li><a href="https://aistudio.google.com/docs/video">Gemini Omni Flash</a> accepts text or one image. Choose a 3–15 second clip in landscape or portrait.</li>
+<li><a href="https://docs.ltx.io/">LTX Video</a> accepts text or one image. Choose Fast or Pro, 6, 8 or 10 seconds, frame rate and optional generated audio. Check that the selected model accepts the resolution and frame rate together.</li>
+</ul>
+<p class="note caution"><b>Before sending.</b> The chosen video service receives the prompt and any listed reference image. Check account access and pricing first. A stopped request can still incur charges. Relay clears video keys when you quit. Keep them out of instructions and JSON exports.</p>
+
+<h3 id="direct-codex">Use local software through Codex</h3>
+<p>The built-in adapters handle their own connections. Leave both Codex permission boxes off for these adapters. For a separate Codex integration, select <b>Codex directly</b> in the relevant video step. For Blender, open <b>Tools → Other connection methods → Use Codex directly</b>. Review the software instructions and use <b>Copy instructions</b> if you need them in an interactive Codex session.</p>
+<p>In <b>Tools</b>, allow edits in the agent’s run folder to save files. Load your Codex configuration only when a trusted MCP integration needs it. In Runs, review the software location and routed file paths that Relay proposes to send to Codex. The CLI’s sandbox, network permissions and available integrations still determine access. See <a href="AGENT-INSTRUCTIONS.md">AGENT-INSTRUCTIONS.md</a> for the software-specific instructions.</p>
+<p>If the CLI cannot reach the application, switch back to the built-in adapter. For a separate API or command-line integration, choose <b>Connected tool</b> as the engine and set up a <a href="#custom-video">custom video tool</a>. Switching engines clears the current tool selection and Codex permissions. Review the settings after each switch.</p>
+</section>
+<section id="blender"><span>LOCAL SOFTWARE &nbsp; / &nbsp; 3D</span><h2>Connect Blender</h2>
+<p>Relay starts a fresh Blender process in the background for each approved scene. Your current Blender window can stay open or closed. The adapter creates a new project from the brief. It does not attach to an open session or load an existing <code>.blend</code> as input.</p>
+<ol>
+<li>Install a trusted desktop copy of <a href="https://www.blender.org/download/">Blender</a> if needed. The ZIP includes the adapter. Blender supplies Python. This method requires no separate Python setup, Blender add-on, MCP server or custom tool.</li>
+<li>Open <b>Connections → Local software</b>. Relay checks common Windows installation folders, Steam locations, WinGet links and PATH. If several versions appear, choose the one you want. <b>Scan again</b> refreshes the list. Detection never launches Blender.</li>
+<li>If needed, click <b>Browse…</b> or paste the full path to <code>blender.exe</code>. A typical location is <code>C:&#92;Program Files&#92;Blender Foundation&#92;Blender 4.3&#92;blender.exe</code>. Select the application on a local drive. A shortcut or a project file will not work.</li>
+<li>Verify that the path points to an installation you trust. Click <b>Test connection</b>. Relay runs <code>--version</code> and saves the path, version and executable fingerprint locally on success. Look for the green <b>Connected</b> badge. This checks startup and version only. Exporter availability and GPU support depend on your installation.</li>
+<li>In the Builder, add <b>Blender specialist</b> and choose <b>Codex</b> or an API provider under <b>Script author</b>. You need a working model connection to draft the script. Your normal usage charges or limits may apply. You can also mention Blender and the output format when generating a new workflow. Check the draft before starting.</li>
+<li>Describe the scene. In <b>Settings</b>, select the task, output format, renderer, resolution and relative subfolder. Enter a folder such as <code>blender</code> or <code>assets/scene</code>. Relay creates it in the agent’s run folder.</li>
+<li>Choose <b>Run workflow</b>. In <b>Runs → Activity</b>, read the complete Python script and check the program and output paths. If you trust the script, tick the review box and choose <b>Run Blender once</b>. Otherwise use <b>Decline and stop</b>. Each approval is for one script and expires after 60 minutes.</li>
+<li>Open <b>Runs → Final</b> for clickable files or <b>Run folder</b> for the full set. Relay retains the reviewed source as <code>build_scene.py</code>. The adapter already executed it for an approved run.</li>
+</ol>
+<p class="note"><b>Upgrading an existing Blender specialist?</b> Open its <b>Setup</b> tab and select <b>Use local Blender</b>. Confirm the switch if prompted. The agent keeps its design settings, links and scene brief. The switch clears earlier tool permissions. You can leave both Codex permission boxes off. An existing <b>Review before running</b> preference can add an earlier prompt for guidance. To switch back, open <b>Tools → Other connection methods</b>.</p>
+<p><b>Try the included workflow.</b> Use <b>Import workflow</b> and select <a href="examples/Blender-desk-lamp.relay.json">Blender-desk-lamp.relay.json</a> from the examples folder. It requests a static model and a GLB export, with Codex as the default script author. Change the brief or author before running. Importing it does not start a job.</p>
+<h3>Choose a deliverable</h3>
+<p>Every successful run includes an editable <code>scene.blend</code>. The format determines what else you get.</p>
+<ul>
+<li><b>BLEND</b> adds a rendered PNG preview. <b>GLB</b> and <b>FBX</b> export the model without requesting a preview render.</li>
+<li><b>PNG sequence</b> or <b>OpenEXR sequence</b> creates a frames folder. Final lists up to 400 files per run. Use the run folder for longer sequences.</li>
+<li><b>MP4</b> encodes a silent H.264 movie and needs a compatible Blender build. Include duration and frame rate in the brief. Blender jobs have a two-hour limit. For long work, split scenes into shorter shots.</li>
+</ul>
+<p class="note"><b>Review Python as you would any program.</b> Blender runs with your Windows account permissions. Scripts can access files and the network beyond the output folder. Decline any script you cannot assess or that includes unexpected commands, downloads or file access. The script author receives your brief, relevant handoffs and settings, along with the detected version. The local connection is stored separately from exported workflows.</p>
+<h3>Connection help</h3>
+<p>Use Windows PowerShell for the native picker and local drive check. If the picker is blocked, paste the path. If your PC blocks PowerShell itself, ask your administrator about the drive check. After a Blender update or move, test the new executable again. <b>Forget connection</b> removes the saved link and leaves projects and Blender in place.</p>
+<p>If the agent says it cannot find Blender, check that its Setup shows <b>Script author</b> and the connected version. A standard Codex step uses its own integrations. If a render or export failed after saving, look in the run folder for <code>scene.blend</code>. A script error can include the line number in <code>build_scene.py</code>.</p>
+</section>
+<section id="generate"><span>QUICK START</span><h2>Generate a workflow from a task</h2>
+<ol>
+<li>On the start screen, enter a task and choose <b>Plan workflow</b>. You can also use <b>Generate workflow</b> from the sidebar. Describe inputs, deliverables and decisions you want to make yourself. You can also use your current workflow’s goal. Other steps, run history and attached text stay out of the planning request.</li>
+<li>Choose <b>Codex</b> for AI planning through your signed-in CLI or the name of your checked API provider for a model request. <b>Local rules</b> uses offline templates and keywords. It works without an account and is less precise with unusual tasks.</li>
+<li>Open <b>Advanced settings</b> to change the suggested planner model for AI planning. <b>Run text agents with</b> selects the connection for the generated text steps. The planner suggests individual models. Review them before running. Some specialists, including file creators, use Codex independently of this choice. Image generation requires the OpenAI API, even when Codex planned the workflow.</li>
+<li>Expand <b>Custom agents</b> to include selected reusable roles. Under <b>Connected tools</b>, choose their tools separately. Both lists are opt-in. Include special input requirements in the task and omit secrets.</li>
+<li>Select <b>Generate draft</b>. Expand the steps to check instructions, model choices and the names of any selected tools. The numbers after “After” show incoming connections. <b>Revise task</b> lets you generate another version. Each new AI draft can consume more usage.</li>
+<li>Choose <b>Edit in builder</b> to save a new workflow. Select any agent to edit it in the bottom panel. Confirm credentials, tool assignments, permissions and routing. Files must be attached to the new workflow separately. Execution requires <b>Run workflow → Start run</b>.</li>
+</ol>
+<h3>Try a branched example</h3>
+<p class="note">Compare three ways to organize a community workshop. Research venues and activities in parallel. Merge the findings into a one-page plan and ask me to approve it.</p>
+<p>The local planner separates the two research topics, drafts a plan from both results and inserts a human checkpoint before the final step. You can inspect this example without running the workflow.</p>
+<p>AI planning sends your task, the built-in role directory, selected tool names and summaries of offered custom agents. Personal agent instructions, field values and connector credentials stay out of this planning request. Relay applies the chosen templates locally. The Codex planner uses a temporary read-only folder with web search and personal configuration turned off. The API planner requests one response with an output limit of 16,384 tokens. Canceling stops Relay from accepting the draft. It cannot undo provider usage already incurred. Relay does not automatically retry a failed plan. Review any plan before running it.</p>
+</section>
+<section id="presets"><span>AGENT LIBRARY</span><h2>Find and customize an agent</h2>
+<p>In Builder, start with <b>Quick add</b>, choose <b>Browse by topic</b> or search by role, task or application. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to browse the full library. Use the information button to inspect instructions, model, connection and settings. Select the star to pin a role to <b>Favorites</b>. <b>Recently used</b> lists roles you have added.</p>
+<ol>
+<li>Click a role or drag it from the sidebar. Drop it on an unused card to fill it, a configured card to add the next step or a line to insert it between agents. The empty canvas uses the selected agent as the starting point. Use Undo to reverse a drop. Select the same parent again to create another path. <b>Combine results</b> can join several paths.</li>
+<li>Open <b>Setup</b> to review the provider and model. Expand <b>Reasoning, review and search</b> for text agents to change reasoning effort, reviews or web access. Check availability for your account. For Codex you can clear the model field to use the CLI default.</li>
+<li>Use <b>Settings</b> to adjust the role’s fields. Edit instructions in the bottom pane. Model agents receive those values alongside their instructions. A connector gets the settings when its request includes <code>{{settings}}</code>.</li>
+<li>Open <b>Routing</b> to select inputs. In <b>Tools</b>, review the permissions. Direct Codex agents that write files need <b>Allow edits in the agent’s run folder</b>. Relay disables write access and personal configuration by default.</li>
+</ol>
+<h3>Build your own collection</h3>
+<p>Choose <b>Create custom agent</b>, open a library entry and choose <b>Customize</b>, or use <b>Save as agent</b> on a workflow step. Enter a name, purpose, provider and instructions. Expand the preferences section for optional details such as search keywords. Add up to 20 fields. Leave choices blank for free text or separate menu choices with a vertical bar, such as <code>Short | Standard | Detailed</code>.</p>
+<p>Select <b>Save agent</b> to add it to <b>My custom agents</b>. Each workflow gets an independent copy. Editing or deleting a saved role leaves existing workflow steps intact. Keep secrets out of all saved fields. Review tool bindings and permissions in each workflow.</p>
+<h3>Check what a role needs</h3>
+<ul>
+<li><b>Web search</b> enables the provider’s search capability. The model chooses when to search. Confirm that your model supports it.</li>
+<li><b>Generate image</b> and <b>Concept artist</b> request one PNG through the separately billed Images API. Review is on by default. Choose Flare or Sunburst in Setup. The goal, prompt, settings, guidance, references and selected text must fit within 32,000 characters combined.</li>
+<li><b>Use tool</b> and specialist connectors need a compatible API or Windows program. Choose <b>Add without setup</b> to design the workflow first. Dragging a built-in role also defers connection setup. An amber dot marks a missing tool. Choose an appropriate connection in Setup before running. See <a href="#video">video setup</a> for playable outputs.</li>
+<li><b>Generate video</b> starts with ComfyUI. <b>Video editor</b> starts with FFmpeg. Use <b>Setup</b> to change the engine, or see the <a href="#video">video quick start</a>.</li>
+<li><b>Blender specialist</b> uses <a href="#blender">Local software</a> by default. Other 3D and animation roles can use a connected adapter or <b>Use Codex</b> with a working command-line or MCP integration.</li>
+</ul>
+</section>
+<section id="roles"><span>QUICK REFERENCE</span><h2>All 82 built-in agents</h2>
+<p>Expand a topic or use <kbd>Ctrl</kbd> + <kbd>F</kbd> in your browser to find a role or field. Each entry shows its connection, purpose and editable fields.</p>
+<details class="topic"><summary>General <small> · 7</small></summary>
+<dl><div id="role-search"><dt>Web search<small>Codex or API</small></dt><dd>Find current sources and cite the relevant passages.<small>Source preference · Publication period · Target number of sources</small></dd></div>
+<div id="role-tool"><dt>Use tool<small>Connected tool · Connector</small></dt><dd>Send a request to an API or a local program.<small>Requested operation · Expected response</small></dd></div>
+<div id="role-draft"><dt>Write a draft<small>Codex or API</small></dt><dd>Turn a brief and supporting notes into a first version.<small>Intended reader · Tone · Target length</small></dd></div>
+<div id="role-analyse"><dt>Analyze inputs<small>Codex or API</small></dt><dd>Compare the material and identify patterns and gaps.<small>Approach · Result format</small></dd></div>
+<div id="role-review"><dt>Review quality<small>Codex or API</small></dt><dd>Check requirements and identify corrections.<small>Review priority · Include</small></dd></div>
+<div id="role-human"><dt>Human decision<small>Human input</small></dt><dd>Pause the run for a choice or additional context.<small>Decision requested · Suggested reply</small></dd></div>
+<div id="role-finish"><dt>Combine results<small>Codex or API</small></dt><dd>Merge the incoming paths into a single answer.<small>Structure · Conflicting inputs</small></dd></div></dl></details>
+<details class="topic"><summary>Research &amp; intelligence <small> · 7</small></summary>
+<dl><div id="role-deep-research"><dt>Deep researcher<small>Codex or API</small></dt><dd>Investigate a question through several independent sources.<small>Scope · Research depth · Time horizon</small></dd></div>
+<div id="role-literature"><dt>Literature reviewer<small>Codex or API</small></dt><dd>Compare studies by method, results and limitations.<small>Inclusion criteria · Publication types · Publication years</small></dd></div>
+<div id="role-fact-check"><dt>Fact checker<small>Codex or API</small></dt><dd>Verify important claims against original evidence.<small>Claims to check · Evidence threshold</small></dd></div>
+<div id="role-market"><dt>Market analyst<small>Codex or API</small></dt><dd>Estimate demand and describe segments and trends.<small>Geography · Analysis period · Sizing method</small></dd></div>
+<div id="role-competitor"><dt>Competitor analyst<small>Codex or API</small></dt><dd>Compare alternatives on a common set of criteria.<small>Comparison set · Comparison criteria · Market</small></dd></div>
+<div id="role-monitor"><dt>Source monitor<small>Codex or API</small></dt><dd>Check selected sources for changes since a baseline.<small>Sources to watch · Lookback period · Include</small></dd></div>
+<div id="role-evidence-gaps"><dt>Evidence gap finder<small>Codex or API</small></dt><dd>Locate unsupported conclusions and define follow-up work.<small>Rank by · Maximum gaps to report</small></dd></div></dl></details>
+<details class="topic"><summary>Data &amp; analytics <small> · 7</small></summary>
+<dl><div id="role-excel"><dt>Excel specialist<small>Codex</small></dt><dd>Build a workbook with formulas and traceable assumptions.<small>Worksheets · Formula style · Number format</small></dd></div>
+<div id="role-clean"><dt>Data cleaner<small>Codex</small></dt><dd>Standardize inconsistent records without losing the originals.<small>Duplicates · Missing values · Date format</small></dd></div>
+<div id="role-statistics"><dt>Statistical analyst<small>Codex</small></dt><dd>Estimate effects, quantify uncertainty and check assumptions.<small>Analysis type · Confidence level · Primary outcome</small></dd></div>
+<div id="role-visualize"><dt>Data visualizer<small>Codex</small></dt><dd>Make a legible chart with units, labels and source notes.<small>Chart type · Output format · Emphasis</small></dd></div>
+<div id="role-database"><dt>Database specialist<small>Codex</small></dt><dd>Design tables and queries for a defined database dialect.<small>SQL dialect · Deliverable</small></dd></div>
+<div id="role-extract"><dt>Data extractor<small>Codex or API</small></dt><dd>Turn unstructured text into consistent records.<small>Fields to extract · Output format · Missing value marker</small></dd></div>
+<div id="role-reconcile"><dt>Dataset reconciler<small>Codex</small></dt><dd>Match records across sources and isolate discrepancies.<small>Match keys · Ambiguous matches · Numeric tolerance</small></dd></div></dl></details>
+<details class="topic"><summary>Software &amp; development <small> · 8</small></summary>
+<dl><div id="role-architect"><dt>Software architect<small>Codex</small></dt><dd>Define components, interfaces and design decisions.<small>Technology constraints · Design priority · Deliverable</small></dd></div>
+<div id="role-frontend"><dt>Frontend developer<small>Codex</small></dt><dd>Build accessible screens with responsive interaction states.<small>Framework · Layout priority · Accessibility target</small></dd></div>
+<div id="role-backend"><dt>Backend developer<small>Codex</small></dt><dd>Implement server logic with explicit contracts and errors.<small>Runtime · Interface · Storage</small></dd></div>
+<div id="role-api-integrator"><dt>API integrator<small>Codex</small></dt><dd>Build a client adapter around a documented API.<small>API specification · Client style · Request timeout</small></dd></div>
+<div id="role-debug"><dt>Debugger<small>Codex</small></dt><dd>Trace a reproducible fault and isolate the smallest fix.<small>Failure to trace · Scope</small></dd></div>
+<div id="role-optimize"><dt>Code optimizer<small>Codex</small></dt><dd>Improve a measured bottleneck while preserving behavior.<small>Primary metric · Preserve</small></dd></div>
+<div id="role-test"><dt>Test engineer<small>Codex</small></dt><dd>Translate acceptance criteria into repeatable tests.<small>Test level · Test framework · External dependencies</small></dd></div>
+<div id="role-build"><dt>Build &amp; package<small>Codex</small></dt><dd>Prepare reproducible builds and distributable artifacts.<small>Target platform · Package type · Build profile</small></dd></div></dl></details>
+<details class="topic"><summary>Creative &amp; multimedia <small> · 11</small></summary>
+<dl><div id="role-art"><dt>Art director<small>Codex or API</small></dt><dd>Set a visual direction and a continuity guide for the team.<small>Visual style · Palette · Scope</small></dd></div>
+<div id="role-concept"><dt>Concept artist<small>Images API</small></dt><dd>Create an original concept sheet exploring a design.<small>Design subject · Sheet layout · Medium</small></dd></div>
+<div id="role-image"><dt>Generate image<small>Images API</small></dt><dd>Generate one original PNG through the OpenAI Images API.<small>Visual treatment · Composition · Lighting direction</small></dd></div>
+<div id="role-image-editor"><dt>Image editor<small>Image editor · Connector</small></dt><dd>Edit a supplied image through a connected image tool.<small>Requested edit · Preserve · Output format</small></dd></div>
+<div id="role-storyboard"><dt>Storyboard creator<small>Codex or API</small></dt><dd>Map the story to numbered shots and continuity notes.<small>Target running time · Target shot count · Time notation</small></dd></div>
+<div id="role-video"><dt>Generate video<small>ComfyUI · Video APIs · Codex or custom tool</small></dt><dd>Create a short clip from a prompt or reference image.<small>Input · Video model · Duration · Aspect ratio · Resolution · Camera movement · Visual style</small></dd></div>
+<div id="role-video-editor"><dt>Video editor<small>FFmpeg · Codex or custom tool</small></dt><dd>Join and resize clips, adjust sound and export a new file.<small>Canvas size · Frames per second · Transition · Sound · Maximum seconds · Output format</small></dd></div>
+<div id="role-voice"><dt>Voice-over generator<small>Speech generator · Connector</small></dt><dd>Produce spoken narration from an approved script.<small>Language and accent · Delivery · Speaking pace</small></dd></div>
+<div id="role-sound"><dt>Sound designer<small>Sound generator · Connector</small></dt><dd>Produce original effects and ambience with timing cues.<small>Sound layers · Listening perspective · Delivery format</small></dd></div>
+<div id="role-music"><dt>Music composer<small>Music generator · Connector</small></dt><dd>Commission original music through a selected music tool.<small>Mood and progression · Instrumentation · Ending</small></dd></div>
+<div id="role-story"><dt>Story writer<small>Codex or API</small></dt><dd>Develop an original narrative with clear beats and dialogue.<small>Story format · Narrative tone · Length or runtime</small></dd></div></dl></details>
+<details class="topic"><summary>3D, animation &amp; game development <small> · 11</small></summary>
+<dl><div id="role-blender"><dt>Blender specialist<small>Local Blender · Codex or API</small></dt><dd>Create a new scene, render or export with a locally installed copy of Blender.<small>Blender task · Output format · Renderer · Render resolution · Relative output subfolder</small></dd></div>
+<div id="role-unreal"><dt>Unreal Engine specialist<small>Unreal Engine · Connector</small></dt><dd>Set up levels, gameplay or sequences in an Unreal project.<small>Engine version · Task · Target platform</small></dd></div>
+<div id="role-unity"><dt>Unity specialist<small>Unity · Connector</small></dt><dd>Prepare a Unity scene or component for the chosen target.<small>Render pipeline · Task · Target platform</small></dd></div>
+<div id="role-model-3d"><dt>3D modeler<small>3D editor · Connector</small></dt><dd>Create a mesh with a defined scale and export format.<small>Asset type · Geometry budget · Export format</small></dd></div>
+<div id="role-material"><dt>Material designer<small>3D editor · Connector</small></dt><dd>Create reusable surfaces with calibrated texture maps.<small>Material workflow · Texture resolution · Surface properties</small></dd></div>
+<div id="role-animate"><dt>Character animator<small>Animation software · Connector</small></dt><dd>Animate a rig with believable weight and timed actions.<small>Action or performance · Frames per second · Root motion</small></dd></div>
+<div id="role-lighting"><dt>Lighting specialist<small>3D editor · Connector</small></dt><dd>Balance exposure, contrast and continuity across shots.<small>Lighting style · Time of day · Color management</small></dd></div>
+<div id="role-camera"><dt>Cinematographer<small>3D editor · Connector</small></dt><dd>Stage camera paths, lenses and focus for each shot.<small>Camera movement · Lens preference · Frame aspect</small></dd></div>
+<div id="role-physics"><dt>Physics specialist<small>Physics engine · Connector</small></dt><dd>Configure physical interactions at a consistent scene scale.<small>System · World scale · Result</small></dd></div>
+<div id="role-render"><dt>Render manager<small>Renderer · Connector</small></dt><dd>Render approved frames and report any missing outputs.<small>Frame range · Output resolution · File format · Render engine</small></dd></div>
+<div id="role-scene"><dt>Scene assembler<small>3D editor · Connector</small></dt><dd>Combine models, environments and rigs into a working scene.<small>Layout reference · Asset handling · Scene format</small></dd></div></dl></details>
+<details class="topic"><summary>Documents &amp; presentations <small> · 7</small></summary>
+<dl><div id="role-report"><dt>Report writer<small>Codex or API</small></dt><dd>Write a structured report with evidence and conclusions.<small>Audience · Report structure · Target length</small></dd></div>
+<div id="role-pdf"><dt>PDF designer<small>Codex</small></dt><dd>Lay out a print-ready PDF with readable figures and tables.<small>Page size · Orientation · Layout style</small></dd></div>
+<div id="role-slides"><dt>PowerPoint designer<small>Codex</small></dt><dd>Build an editable slide deck around one narrative.<small>Target slide count · Slide format · Speaker notes</small></dd></div>
+<div id="role-format"><dt>Document formatter<small>Codex</small></dt><dd>Standardize the layout while preserving the original wording.<small>Output format · Style reference · Table of contents</small></dd></div>
+<div id="role-summary"><dt>Executive summarizer<small>Codex or API</small></dt><dd>Condense a long document to its decision and implications.<small>Reader · Length limit · Format</small></dd></div>
+<div id="role-translate"><dt>Translator<small>Codex or API</small></dt><dd>Translate with consistent terminology and local conventions.<small>Target language and region · Register · Presentation</small></dd></div>
+<div id="role-references"><dt>Reference manager<small>Codex or API</small></dt><dd>Normalize citations and reconcile them with the bibliography.<small>Citation style · Output format</small></dd></div></dl></details>
+<details class="topic"><summary>Business &amp; strategy <small> · 7</small></summary>
+<dl><div id="role-strategy"><dt>Business strategist<small>Codex or API</small></dt><dd>Compare strategic choices and map the consequences.<small>Planning horizon · Decision criteria · Output</small></dd></div>
+<div id="role-finance"><dt>Financial modeler<small>Codex</small></dt><dd>Model scenarios using visible assumptions and linked formulas.<small>Currency · Forecast horizon · Scenarios</small></dd></div>
+<div id="role-business-case"><dt>Business case developer<small>Codex or API</small></dt><dd>Weigh a proposed investment against the baseline.<small>Comparison baseline · Evaluation period · Primary measure</small></dd></div>
+<div id="role-risk"><dt>Risk analyst<small>Codex or API</small></dt><dd>Rank risks and define practical mitigation and warning signs.<small>Scoring scale · Risk scope · Escalation threshold</small></dd></div>
+<div id="role-project"><dt>Project manager<small>Codex or API</small></dt><dd>Plan milestones, dependencies and responsibilities.<small>Time basis · Planning approach · Available capacity</small></dd></div>
+<div id="role-marketing"><dt>Marketing strategist<small>Codex or API</small></dt><dd>Plan an audience-specific campaign and its measurement.<small>Target audience · Campaign objective · Channels</small></dd></div>
+<div id="role-pricing"><dt>Pricing analyst<small>Codex or API</small></dt><dd>Compare pricing options and calculate margin sensitivity.<small>Pricing method · Pricing unit · Pricing constraints</small></dd></div></dl></details>
+<details class="topic"><summary>Automation &amp; integrations <small> · 8</small></summary>
+<dl><div id="role-browser"><dt>Browser operator<small>Browser · Connector</small></dt><dd>Inspect an approved page through a browser connection.<small>Pages in scope · Result format · Maximum pages</small></dd></div>
+<div id="role-files"><dt>File manager<small>File manager · Connector</small></dt><dd>Inventory files or organize copies in a chosen folder.<small>Operation · File selection · Relative destination</small></dd></div>
+<div id="role-email"><dt>Email assistant<small>Email · Connector</small></dt><dd>Prepare a draft or summarize a selected message thread.<small>Task · Writing style</small></dd></div>
+<div id="role-calendar"><dt>Calendar assistant<small>Calendar · Connector</small></dt><dd>Find suitable times or prepare an unsent meeting proposal.<small>Meeting duration · Time zone · Search window</small></dd></div>
+<div id="role-api-operator"><dt>API operator<small>API · Connector</small></dt><dd>Call one configured endpoint with a reviewed payload.<small>Operation · Response fields · Requested row limit</small></dd></div>
+<div id="role-local-app"><dt>Local application<small>Local application · Connector</small></dt><dd>Pass approved input to a selected desktop adapter.<small>Application task · Expected output</small></dd></div>
+<div id="role-codex"><dt>Codex operator<small>Codex</small></dt><dd>Delegate a scoped project task to the local Codex CLI.<small>Task mode · Project scope</small></dd></div>
+<div id="role-mcp"><dt>MCP connector<small>MCP · Codex</small></dt><dd>Use a configured MCP server through Codex.<small>MCP server name · Allowed operation</small></dd></div></dl></details>
+<details class="topic"><summary>Workflow coordination <small> · 9</small></summary>
+<dl><div id="role-coordinator"><dt>Master coordinator<small>Codex or API</small></dt><dd>Turn the goal into an execution brief for all branches.<small>Definition of done · Planning style · Required handoff</small></dd></div>
+<div id="role-decompose"><dt>Task decomposer<small>Codex or API</small></dt><dd>Break a complex goal into independent work packages.<small>Target number of tasks · Task size</small></dd></div>
+<div id="role-router"><dt>Router<small>Codex or API</small></dt><dd>Choose between the follow-up and ready branches.<small>Follow-up rule · If evidence is unclear</small></dd></div>
+<div id="role-critic"><dt>Independent critic<small>Codex or API</small></dt><dd>Challenge assumptions and flag material flaws.<small>Critical focus · Revision threshold</small></dd></div>
+<div id="role-consensus"><dt>Consensus builder<small>Codex or API</small></dt><dd>Resolve conflicting answers while retaining important dissent.<small>Decision criteria · Unresolved disagreement</small></dd></div>
+<div id="role-context"><dt>Context manager<small>Codex or API</small></dt><dd>Compress prior outputs into a reliable handoff.<small>Target length · Handoff format · Always keep</small></dd></div>
+<div id="role-budget"><dt>Budget controller<small>Local</small></dt><dd>Check reported usage at this point and pause when needed.<small>Token checkpoint · Cost checkpoint in USD · Input USD per million tokens · Output USD per million tokens</small></dd></div>
+<div id="role-revision"><dt>Revision controller<small>Selected API</small></dt><dd>Accept a draft or ask for up to three API revisions.<small>Maximum revision passes · Revision priority</small></dd></div>
+<div id="role-bundle"><dt>Deliverable assembler<small>Local</small></dt><dd>Collect selected upstream files and text in a local ZIP.<small>ZIP filename · Include text outputs</small></dd></div></dl></details>
+</section>
+<section id="controls"><span>WORKFLOW COORDINATION</span><h2>Review, route and assemble work</h2>
+<h3>Choose a branch</h3>
+<p>Place a <b>Router</b>, <b>Review quality</b> or <b>Independent critic</b> after the work. Choose <b>Branch → Split by follow-up status</b>. A request for changes runs the follow-up path. Use <b>Human decision</b> when you want to decide yourself. Rejoin alternative paths with the <b>At least one</b> rule.</p>
+<h3>Budget controller</h3>
+<p>Insert it after a cost-sensitive phase and before the next one. Defaults are 50,000 tokens and USD 5. Enter your own input and output rates in USD per million tokens. Set a threshold to zero to disable it, leaving at least one active. Rates start at zero and need manual entry for a cost estimate.</p>
+<p class="note caution">Relay checks reported usage across completed steps. It asks for approval when a threshold is reached, usage is missing or the enabled cost check lacks rates or tool costs. One pair of rates gives only an estimate across mixed models. Other branches can keep running. Join them before this check if they must all finish first. Planning, in-flight work and future charges are outside this calculation.</p>
+<h3>Revision controller</h3>
+<p>Connect an earlier text draft and choose one to three review passes in Settings. Select a connected API provider first. In Runs, leave feedback blank to accept the current draft. Entering feedback requests one API rewrite that may incur usage charges. The last revision passes onward when the limit is reached.</p>
+<h3>Deliverable assembler</h3>
+<p>Place this after the relevant branches. Choose incoming outputs under Routing, enter a simple ZIP filename and decide whether to include each agent’s text. Relay packages eligible local files and extracted code blocks by step number. It retains generated files even when you exclude text. External links stay as links in included text. Download the ZIP from <b>Final → Files &amp; links</b>.</p>
+</section>
+<section id="build"><span>03 &nbsp; / &nbsp; BUILDER</span><h2>Connect agents from left to right</h2>
+<ol>
+<li>Use the sidebar to create, find or reopen workflows. Select the workflow title to rename it. Set the shared goal. <b>Attach text</b> includes reference files with every model step for the current editing session.</li>
+<li>Click a card. Edit its name, connection and model in <b>Setup</b>. Open <b>Settings</b> to tune role-specific fields when present. Type instructions in the bottom pane or use the upload icon above the instructions to import UTF-8 text. Drag the divider to resize the pane, double-click to reset it, or expand the text editor. <b>Restore</b> returns to the first instructions you saw for this agent during this session.</li>
+<li>Use <b>Add agent</b> to continue the selected path. <b>Branch</b> creates two new agents after the selected one. Choose parallel paths, a follow-up decision or a text match. Optionally add a join immediately. Existing paths remain connected.</li>
+<li>To reconnect paths later, select <b>Join</b> and check two or more incoming agents. Give the new agent instructions to synthesize the outputs. A join waits for every direct predecessor to finish or skip before evaluating its rule.</li>
+<li>Select <b>Run workflow</b>. Expand any agent to check its instructions, then choose <b>Start run</b>. Changes made during execution apply to the next run.</li>
+</ol>
+<h3>Move or edit connections</h3>
+<p>Drag cards to adjust the layout. Connections determine execution. To link two cards, drag the small plus on the first to the second, or choose <b>Connect</b> and select a destination. Press Esc to cancel. Click an arrow to insert an agent or remove the link. <b>Routing → Edit links</b> gives the same control through checkboxes. Circular paths are blocked.</p>
+<p>The three-dot menu beside the title can add an independent starting point. A card with no incoming links starts on its own. Under the three dots next to <b>Save as agent</b>, <b>Duplicate</b> copies an agent with its incoming links. Double-check any permissions you copy. Use the curved arrows to undo or redo edits. At smaller zoom levels, cards emphasize agent names. Select a step to see its model. Workflows with five or more agents have a jump menu at the bottom of the canvas. Choose a step there to focus it at 100%. Drag the background to pan, use Ctrl and the scroll wheel to zoom, and press <b>Arrange</b> to restore automatic layout.</p>
+<table><thead><tr><th>Routing option</th><th>How it works</th></tr></thead><tbody>
+<tr><td>At least one</td><td>After all incoming agents finish or skip, proceed if one or more completed. Useful for mutually exclusive paths.</td></tr>
+<tr><td>Every incoming agent</td><td>Proceed only if all incoming agents completed. Use this when each input is necessary.</td></tr>
+<tr><td>Including skipped</td><td>Continue even if all incoming paths skipped. Upgraded version 1 designs use this rule to preserve their original behavior.</td></tr>
+<tr><td>Run this agent</td><td>Test the received outputs for a follow-up flag, a case-insensitive text match or the presence or absence of input. The rule is evaluated after the join. A failed agent or rejection stops the run.</td></tr>
+<tr><td>Receive output from</td><td>Use the connected agents, all upstream results on the relevant paths, the last upstream result, specific ancestors or none. The last output follows the stable order shown by agent numbers, regardless of completion time. Changing the data selection leaves the links in place.</td></tr>
+<tr><td>Follow-up</td><td>Relay asks relevant models to finish with <code>[[FOLLOW_UP]]</code> when further work is needed. It removes the marker from the result. A person can set this flag in Runs. A model can make a wrong judgment.</td></tr>
+<tr><td>Review before running</td><td>Read incoming context and give additional guidance. Declining a request stops the workflow. Earlier actions and charges remain.</td></tr>
+<tr><td>Web search</td><td>Enables the provider’s built-in search for that agent. Searches can run without further confirmation. Other tool and network permissions are independent.</td></tr>
+</tbody></table>
+<p>Choose <b>Export workflow JSON</b> or a Markdown brief from the three-dot menu. Workflow files remain in format 2. Text API steps can include <code>modelProvider</code> to identify the saved model. Missing values default to <code>openai</code> for older workflows. Importing a workflow never changes the checked provider. Local Blender steps use <code>"blender": true</code> and either <code>"engine": "codex"</code> or <code>"engine": "api"</code>. Built-in media steps use <code>"engine": "video"</code> and a <code>media</code> choice of <code>comfy</code>, <code>ffmpeg</code>, <code>omni</code>, <code>ltx</code> or <code>inputs</code>. These steps store their settings separately from connection locations, input files and approvals. Open an example JSON in a text editor to see the structure. Each step has its own UUID and a <code>parents</code> array listing the IDs of steps it depends on. An empty array starts a path. <b>Import workflow</b> accepts UTF-8 JSON in format 1 or 2 and creates a separate copy. An export includes each step’s settings and instructions, including copies of custom roles. It omits the rest of the library, attached text, connector definitions and session keys. Review prompts, field values and web permissions. Choose tools again and re-enable local file sharing, Codex configuration or write access as needed.</p>
+</section>
+<section id="results"><span>04 &nbsp; / &nbsp; RUNS</span><h2>Track progress and open your results</h2>
+<p><b>Activity</b> shows the progress bar, elapsed time and a compact list of agents. The right pane follows active steps. Click an agent to keep its output in view while others continue. <b>Follow live</b> resumes tracking. Select the waiting count to open the next decision. Switch between requests to work on parallel branches.</p>
+<p><b>Final</b> collects downloads and web links across the run. Each item names its source agent. Completed branches without a subsequent completed step appear as separate results. Join them with one agent for a single combined answer. Select <b>Run history</b> to reopen an earlier run, or <b>Export all</b> for a Markdown log.</p>
+<ul>
+<li><b>Images and videos.</b> A generated PNG or a returned video file appears in <b>Final → Files &amp; links</b>. Click the filename to save it. Supported media under 256 MiB also has a Preview button. Model handoffs normally contain text. For built-in video steps, use <a href="#media-files">media routing</a>. For a separate local adapter, see <a href="#paths">file sharing</a>.</li>
+<li><b>Files from an agent.</b> Use a Codex agent with workspace writing enabled, or a connected local tool that writes into its working directory. Ask it to save the deliverable in its own run folder. Choose the filename to save a copy. Supported images, audio and videos under 256 MiB include a Preview button where the browser supports the format. Larger items can be saved directly or opened from <b>Run folder</b>.</li>
+<li><b>Output supplied as code.</b> Complete fenced code blocks and full HTML or SVG responses become downloadable files. If a browser animation uses a complete HTML page and identifiable CSS and JavaScript components, look for the combined HTML file. Download it, review it and open it locally in your browser. The original source remains available under <b>Activity → Raw text</b>.</li>
+<li><b>Rendered videos and animations.</b> A playable MP4, WebM or GIF must actually be created by an agent with a suitable renderer or delivered through a real web link. A text response by itself cannot produce a rendered video. Relay keeps source files and rendered outputs separate.</li>
+<li><b>Web links.</b> HTTP and HTTPS links in agent prose open in a new tab. Relay does not fetch or verify external URLs in advance. A local path printed in a response is not proof that a file exists.</li>
+</ul>
+<p class="note caution">Only open files and destinations you trust. Relay never auto-runs downloaded code. The list includes common document, data, archive, media and source formats, up to 400 files. It excludes executable and linked files, dotfiles, common credential names and locations outside numbered agent folders. Windows files hidden only by a file attribute may still appear. Check file contents before sharing. <b>Refresh</b> rescans the run folder.</p>
+</section>
+<section id="tools"><span>05 &nbsp; / &nbsp; TOOLS</span><h2>Connect an API, plugin or local program</h2>
+<p>Use <b>Connections → Add tool</b> and choose an <b>Agent template</b>. You can also open a role in the full library and choose <b>Tool setup</b>. Every built-in agent has a suggested name and an editable description of what the tool should do, what to provide and what it should return. Custom agents use the purpose you saved. You can save up to 100 connections.</p>
+<p>For roles that use a custom connector, choose <b>Setup → Add tool</b>. Configure Blender, ComfyUI and FFmpeg under <b>Local software</b>. OpenAI API steps have an optional <b>Tools → Add tool</b> action. Other roles use their usual model or built-in behavior. Their templates describe optional services for a separate tool or API step.</p>
+<p>Check the suggested connection type, parameter and description against the software you intend to use. Supply your own endpoint or trusted executable path. Saving a custom tool does not test the connection. If you type your own description, choosing another template preserves your text. <b>Use suggestion</b> explicitly replaces it.</p>
+<p>The description helps an API model decide how to use the tool. A direct tool step sends its editable <b>Tool input</b> to the connected program. To reuse a configured tool step, choose <b>Save as agent</b>. Drag the resulting custom agent onto another workflow to reuse its saved connector. Imported workflows still require local links to be set again.</p>
+<p>For a tool that must run, choose <b>Connected tool</b> as its own step. For optional use, enable it under <b>Tools</b> on an OpenAI API agent. Relay asks you to review each custom call, including its destination and input.</p>
+<h3>HTTPS and local services</h3>
+<p>Use a fixed HTTPS endpoint. Plain HTTP is permitted only for <code>localhost</code>, <code>127.0.0.1</code> and <code>::1</code>. Redirects are rejected. Use the credential field for a bearer token or X-API-Key header. Endpoints, descriptions and parameter names are stored locally, so keep secrets out of them.</p>
+<ul><li><b>GET</b> adds the input as a URL-encoded parameter.</li>
+<li><b>POST</b> wraps input in a JSON string field with your chosen name.</li>
+<li><b>Raw JSON</b> validates and serializes the whole input as JSON. Specify the service’s expected fields in the description.</li></ul>
+<p>In a custom tool or custom video connector step, insert <code>{{goal}}</code> for the shared task, <code>{{settings}}</code> for nonempty field labels and values, <code>{{files}}</code> for attached reference text, <code>{{context}}</code> for labeled selected results, <code>{{last}}</code> for the last selected result in agent order or <code>{{note}}</code> for review guidance. For raw JSON, put placeholders for text inside quoted strings. Relay escapes embedded line breaks and quotes. If a preceding agent prepares an entire serialized JSON request, use <code>{{last}}</code> alone. Inspect the final payload before approval.</p>
+<h3 id="custom-video">Custom video tools</h3>
+<p>The following settings apply only when you choose a custom connector. For ComfyUI, FFmpeg, Gemini Omni or LTX, follow the <a href="#video">video quick start</a>.</p>
+<p>Connect your own provider or a trusted command-line adapter. A compatible endpoint must accept a single request and return the video, a link or other usable text. For example, when your endpoint accepts a JSON string field named <code>prompt</code>, choose <b>POST</b>, enter <code>prompt</code> as the parameter name and type <code>{{last}}</code> as the video input after a step that writes a shot description.</p>
+<p>If the endpoint expects additional fields, choose <b>Raw JSON</b>. Adjust the example below to the specific service. Relay cannot infer a provider’s schema from its name.</p>
+<pre><code>{
+  "prompt": "{{last}}",
+  "duration": 8
+}</code></pre>
+<ul><li>The video step asks you to approve the exact request. It accepts a direct <code>video/mp4</code> or <code>video/webm</code> response up to 256 MiB. A text or JSON reply may contain a clickable HTTP or HTTPS link. Use a direct file URL when possible.</li>
+<li>For an ordinary video prompt without placeholders, Relay appends the goal and selected material. With placeholders or raw JSON you control exactly which inputs are included.</li>
+<li>A local program can also write a video into the current agent’s working folder. It must handle standard input and finish within 30 minutes. Use a dedicated adapter for software requiring a separate rendering command.</li>
+<li>A job identifier alone is not a finished video. A custom connector makes one request. Relay leaves any additional polling or retrieval to that connector. For asynchronous providers, use an adapter that waits for the finished result or check the job in the provider’s interface.</li></ul>
+
+<h3 id="paths">Windows applications and file sharing</h3>
+<p>Choose a trusted command-line executable by absolute local path. Enter a fixed JSON argument list, or <code>[]</code> for none. Relay sends UTF-8 text through standard input and collects standard output. The program must terminate and return a success exit code. A desktop app with only a graphical interface needs a supported API, command-line adapter or MCP server.</p>
+<p>For a standalone tool or video step connected to a local <code>.exe</code>, choose the earlier results under <b>Routing</b>. In <b>Tools</b>, enable <b>Pass earlier file paths to this program</b> only if the program needs those files. Check each path in Runs before approving.</p>
+<p>Relay appends the line <code>Relay Studio files (JSON)</code> and a JSON array of absolute paths to standard input. The adapter must understand that format. Only eligible files already saved by selected earlier agents in this run are listed. No files are copied. File sharing is off by default and unavailable to HTTP tools. When enabled, it stops the step if no eligible files exist.</p>
+<p class="note caution">A local tool runs with your Windows account permissions. It can change files and use the network. Avoid interpreters and never let untrusted text become executable code. Stop requests cannot reverse effects or guarantee that child programs close.</p>
+<h3>Codex plugins and MCP</h3>
+<p>Follow the <a href="https://developers.openai.com/codex/mcp/">official Codex MCP guide</a> for your integration. Use <code>codex mcp list</code> to check configured servers. On the chosen Codex agent, enable <b>Load my Codex configuration and MCP servers</b>. This loads the user configuration as a whole. Tools must support non-interactive use and the available credentials. Relay passes only selected system environment variables to the CLI. ChatGPT web plugins are not automatically imported.</p>
+<p>Codex starts in read-only mode with personal configuration excluded. Its shell can still read files and run permitted commands. <b>Allow edits</b> requests workspace-write for a separate numbered folder per agent. Use <b>Run folder</b> in Runs to find generated files. Ordinary Codex steps receive text. <a href="#direct-codex">Direct software steps</a> can also receive reviewed paths to earlier media files.</p>
+<p class="note caution">Codex permissions are separate from Relay’s custom tool approvals. Configured MCP servers and hooks may act outside the shell sandbox and without a Relay confirmation. Use only trusted configurations. Keep your personal settings disabled for unfamiliar workflows.</p>
+</section>
+<section id="data"><span>06 &nbsp; / &nbsp; LOCAL DATA</span><h2>Know where your work goes</h2>
+<p>Open the question mark in the header and choose <b>Data folder</b>. Workflow designs, custom agents, favorites, recent selections, connector settings and run history are plain JSON under <code>%LOCALAPPDATA%&#92;RelayStudio</code>. Do not store passwords in prompts, saved arguments or URLs. A model or tool may repeat sensitive data in its output. Deleting history leaves generated files and copies of imported media in the workspaces folder. A local ComfyUI server may also retain images, history and prompt metadata.</p>
+<p>The editor talks to a local service bound to 127.0.0.1. Model steps send their task and context to the selected provider. Tools receive the input you approve and can return text to the model. The OpenAI Responses runner requests <code>store: false</code>. Provider data policies still apply. Keys entered in Connections stay in server memory for this session. Attached text is held in the editor until removed or reloaded, and is included in runs you start with it attached.</p>
+<p>Open <b>? → About</b> to see the version, creator and personal license number. Choose <b>Copy</b> to copy the number. It identifies this build locally and requires no activation. Anyone with a copy of the app can view these details.</p>
+<p>Use <b>? → Quit app</b> to end the local session. Closing the editor alone may leave a running workflow in progress. The server normally closes after 30 minutes without editor contact and without an active run. Quitting clears session keys. It leaves the Codex login and any system environment variables in place.</p>
+</section>
+<section id="help"><span>07 &nbsp; / &nbsp; SUPPORT</span><h2>Troubleshooting</h2>
+<details><summary>Local software is missing or says “Test again”</summary>
+<p>Keep ComfyUI running and use the exact HTTP address of its local server. Confirm that Blender and FFmpeg are installed on local drives. Click <b>Scan again</b>, then <b>Test connection</b> for the correct copy. Use <b>Browse…</b> for locations outside the scan. After moving or updating a program, test it again. <b>Forget connection</b> clears only Relay’s saved link.</p>
+<p>For ComfyUI, check the <a href="#comfy">matching model and nodes</a> in the running build. For FFmpeg, keep both executables in the same folder and check encoder support. A CPU or low-memory device may require shorter shots or lower resolution.</p></details>
+<details><summary>A clip is missing, out of order or still queued</summary>
+<p>Check <b>Routing → Receive output from</b> and the approved file list. An editor needs playable files from the current run. A URL alone cannot be edited. Number imported files in the intended order. Shorten a crossfade if it overlaps too much of a clip.</p>
+<p>Stopping Relay may leave a job active in ComfyUI or at a cloud provider. Check the queue, provider history and billing before resubmitting. For a cloud rejection, check the key in <b>Video APIs</b>, model access and the duration, frame rate and resolution combination.</p></details>
+<details><summary>What does the output token limit mean?</summary><p>It limits one text response. Providers may count reasoning tokens toward this limit. An agent may make more than one request. Check the reported usage to see actual consumption. A limit of 4,096 is useful for focused work but may interrupt a long deliverable. Try 8,192 or 16,384 for longer responses, or split the work across steps. Check model limits and actual usage. This setting does not control image size or video duration.</p></details>
+<details><summary>Windows cannot open the app</summary><p>Confirm that you extracted the entire folder. In Command Prompt run <code>node --version</code> and check for version 22 or later. Try <code>node studio.mjs</code> from the same directory as the executable. Use only one open instance. Save before closing.</p></details>
+<details><summary>Codex cannot run an agent</summary><p>Run <code>codex --version</code> and <code>codex login status</code>. Update the CLI, reopen Relay and check the connection. If Windows sandbox setup is requested, open <code>codex</code> separately and complete its supported setup. Start with the default model and effort. Operations requiring an interactive CLI approval may fail during automation. Pause and handle those operations in an interactive Codex session.</p></details>
+<details><summary>The API rejects a request</summary><p>Verify the checked provider, matching key, model ID, access, usage limits and billing. For OpenAI, select a model compatible with Responses, keep effort at default and check its web and tool support. A project may restrict model listing even when a known model ID works.</p></details>
+<details><summary>What limits apply?</summary><p>One active workflow per server, 100 saved workflows, 100 custom agents, 80 agents per design and up to four agents active at a time, including those waiting for your input. Instructions allow 64,000 characters per step. Shared text files allow about 200,000 characters combined. The model’s context limit can be smaller. Use selected outputs to keep requests focused.</p><p>Per API agent the runner allows up to five custom tool calls, six Responses requests and a requested budget of eight hosted web actions. Each response can take up to five minutes. Codex steps time out after 30 minutes. Manual decisions expire after an hour. Ordinary custom tools have two minutes and custom video connectors have 30 minutes. Built-in cloud video jobs have 45 minutes. Local Blender, ComfyUI and FFmpeg jobs have two hours each. Text responses from connectors and local program output are limited to 128 KiB. Video responses saved from a service allow up to 256 MiB. Usage counts cover provider-reported results and can omit partial or failed work.</p></details>
+<details><summary>Where is the source?</summary><p>The app runs directly from <code>studio.mjs</code>, <code>ui</code> and <code>backend</code>. Launcher sources and build instructions are in <code>launcher</code>. Offline tests are in <code>tests</code>. Run <code>node --test</code> in the extracted folder. The CLI subprocess tests use a Linux fixture and skip on Windows.</p></details>
+</section>
+<footer>Relay Studio 4.4 · Independent software for Windows x64. No API keys are included.</footer>
+</main></body></html>

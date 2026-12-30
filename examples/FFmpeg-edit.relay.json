@@ -1,0 +1,134 @@
+{
+  "format": 2,
+  "id": "4c44c8c8-eed5-45cc-bce7-a323e2b0aad2",
+  "title": "Join my clips · FFmpeg",
+  "goal": "Join the selected clips in filename order, keeping the sound. Export a single MP4.",
+  "steps": [
+    {
+      "media": "inputs",
+      "id": "a967f783-b8d9-485f-97ad-087020fd05e7",
+      "name": "Choose clips",
+      "engine": "video",
+      "preset": "media-files",
+      "requires": "Media files",
+      "fields": [],
+      "instructions": "Choose your clips. Use numbered filenames such as 01, 02 and 03 for the playing order.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    },
+    {
+      "media": "ffmpeg",
+      "id": "ccd22d95-b62c-4579-94cb-ef802b2f5d7b",
+      "name": "Assemble clips",
+      "engine": "video",
+      "preset": "video-editor",
+      "requires": "FFmpeg",
+      "fields": [
+        {
+          "key": "resolution",
+          "label": "Canvas size",
+          "value": "Source",
+          "options": [
+            "Source",
+            "1280 × 720",
+            "1920 × 1080",
+            "2560 × 1440",
+            "3840 × 2160",
+            "5120 × 2880",
+            "720 × 1280",
+            "1080 × 1920",
+            "2160 × 3840",
+            "1080 × 1080"
+          ]
+        },
+        {
+          "key": "fps",
+          "label": "Frames per second",
+          "value": "24",
+          "options": [
+            "24",
+            "25",
+            "30",
+            "50",
+            "60"
+          ]
+        },
+        {
+          "key": "transition",
+          "label": "Transition",
+          "value": "Cut",
+          "options": [
+            "Cut",
+            "Crossfade"
+          ]
+        },
+        {
+          "key": "fade",
+          "label": "Crossfade length (seconds)",
+          "value": "0.5"
+        },
+        {
+          "key": "audio",
+          "label": "Sound",
+          "value": "Keep clip audio",
+          "options": [
+            "Keep clip audio",
+            "Mute",
+            "Use first audio file",
+            "Mix first audio file"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Maximum seconds (0 for full length)",
+          "value": "0"
+        },
+        {
+          "key": "format",
+          "label": "Output format",
+          "value": "MP4",
+          "options": [
+            "MP4",
+            "MOV",
+            "WebM"
+          ]
+        }
+      ],
+      "instructions": "Join all clips with straight cuts and retain their audio. Change the edit in Settings.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "direct",
+      "inputs": [],
+      "parents": [
+        "a967f783-b8d9-485f-97ad-087020fd05e7"
+      ],
+      "join": "all",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 4096
+    }
+  ]
+}

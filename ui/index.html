@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay Studio</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/builder.css">
+  <link rel="stylesheet" href="/agents.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/providerPanel.css">
+  <link rel="stylesheet" href="/localSoftware.css">
+  <script type="module" src="/app.mjs"></script>
+  <link rel="stylesheet" href="/video.css">
+</head>
+<body>
+  <header><div class="frame bar">
+    <button data-act="home" class="brand" title="Start a workflow" aria-label="Relay Studio home"><img src="/icon.svg" width="38" height="38" alt="">Relay Studio</button>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="row end"><span id="saved" role="status">Opening…</span><button class="headerAction" id="help" data-act="help" title="Help and settings" aria-label="Help and settings">?</button></div>
+  </div></header>
+  <aside id="live" hidden></aside>
+  <main class="frame" id="main"><p>Opening your local workspace…</p></main>
+  <dialog id="modal" aria-labelledby="modalHeading"></dialog>
+  <input id="upload" type="file" hidden>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "title": "Decision review",
+  "goal": "Consider the benefits and risks of a proposal, then save the decision and review notes together.",
+  "steps": [
+    {
+      "id": "f3d23cb2-87f5-41fe-93d0-877501b3c10e",
+      "name": "Proposal",
+      "engine": "human",
+      "instructions": "What are you deciding? Include the outcome you want and any constraints.",
+      "parents": []
+    },
+    {
+      "id": "54e39cbb-53e7-405f-a342-a16d83137568",
+      "name": "Benefits",
+      "engine": "human",
+      "instructions": "Review the proposal above. What would you gain and how could you tell whether it worked?",
+      "parents": [
+        "f3d23cb2-87f5-41fe-93d0-877501b3c10e"
+      ]
+    },
+    {
+      "id": "24e2d8f0-6047-49af-a3af-d92679b84188",
+      "name": "Risks",
+      "engine": "human",
+      "instructions": "Review the proposal above. What could go wrong and how could you reduce that risk?",
+      "parents": [
+        "f3d23cb2-87f5-41fe-93d0-877501b3c10e"
+      ]
+    },
+    {
+      "id": "eee59979-7db2-445d-b6ae-9c30ea3f7e43",
+      "name": "Decision",
+      "engine": "human",
+      "instructions": "Read the benefits and risks. What did you decide? Give one reason and the next action.",
+      "parents": [
+        "54e39cbb-53e7-405f-a342-a16d83137568",
+        "24e2d8f0-6047-49af-a3af-d92679b84188"
+      ],
+      "join": "all",
+      "source": "all"
+    },
+    {
+      "id": "1fc174f5-5f95-4b1b-b688-b178ec0ebd3e",
+      "name": "Package notes",
+      "engine": "bundle",
+      "instructions": "Collect eligible files from the selected upstream outputs into a local ZIP. Include earlier text when selected. Keep the original files unchanged and report which outputs were actually available.",
+      "parents": [
+        "eee59979-7db2-445d-b6ae-9c30ea3f7e43"
+      ],
+      "model": "",
+      "tools": [],
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "effort": "",
+      "preset": "bundle",
+      "requires": "",
+      "fields": [
+        {
+          "key": "filename",
+          "label": "ZIP filename",
+          "value": "decision-review.zip"
+        },
+        {
+          "key": "includeText",
+          "label": "Include text outputs",
+          "value": "Yes",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ],
+      "maxTokens": 4096,
+      "source": "all"
+    }
+  ]
+}

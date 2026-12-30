@@ -1,0 +1,46 @@
+.llmPanel{margin-bottom:20px;display:grid;gap:14px}
+.llmPanel .split{gap:12px}
+.llmPanel #llmChoice{margin-top:-4px;font-size:14px;text-wrap:pretty}
+.llmRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.llmRow{min-width:0;border:1px solid #e1eaec;background:#f8fafb;border-radius:10px;padding:8px 9px 8px 13px;display:grid;grid-template-columns:140px minmax(0,1fr) 80px;gap:8px;align-items:center}
+.llmRow:has(input:checked){background:#ecf9f4;border-color:#76b9a7}
+.llmRow label.check{font-weight:620;min-height:36px}
+.llmRow input[type=checkbox]{outline-offset:3px}
+.llmRow input[type=password],.llmModel input:not([type=checkbox]){height:36px;padding:6px 10px;font-size:14px;border-color:#ccdadd}
+.llmRow input[type=password]::placeholder{font-size:13px;color:#627986}
+.llmRow input[type=password]:focus,.llmModel input:focus{border-color:var(--teal)}
+.llmButtons{display:flex;align-items:center;gap:1px}
+.llmButtons button.ghost{padding:4px 8px;min-height:32px}
+.llmButtons button.icon{color:#607787;width:30px}
+.llmButtons button.icon:hover{background:#ffefef;color:var(--red)}
+.llmLocal{grid-column:2/-1;padding-inline:1px}
+.llmRow[data-provider=ollama]{grid-column:1/-1;grid-template-columns:max-content minmax(0,1fr);gap:18px}
+.llmModel:empty{display:none}
+.llmModelLine{display:grid;align-items:center;gap:6px 18px;grid-template-columns:max-content minmax(280px,420px) minmax(155px,1fr);padding-block:3px}
+.llmModelLine label small{font-weight:500;display:inline-block}
+.llmModelControls{display:flex;align-items:center;gap:10px}
+.llmModelControls button{min-height:36px;flex-shrink:0}
+.llmPanel[aria-busy=true] .llmModel{opacity:.65}
+.llmPanel .llmPrivacy{border-top:1px solid #e3eaec;padding-top:12px}
+@media(max-width:1110px){
+ .llmRows{gap:8px 10px}
+ .llmRow{grid-template-columns:130px minmax(0,1fr) 72px;padding-inline:10px 6px;gap:5px}
+ .llmButtons button.ghost{padding-inline:6px}
+ .llmModelLine{grid-template-columns:max-content minmax(0,1fr)}
+ .llmModelLine p{grid-column:2}
+}
+@media(max-width:910px){
+ .llmRows{grid-template-columns:1fr}
+ .llmRow{grid-template-columns:150px minmax(0,1fr) 80px}
+}
+@media(max-width:625px){
+ .llmPanel{gap:11px}
+ .llmRow{grid-template-columns:1fr auto;gap:6px;padding:9px 11px}
+ .llmRow label.check{grid-column:1/-1;min-height:24px}
+ .llmRow[data-provider=ollama]{grid-template-columns:1fr;gap:6px}
+ .llmLocal{grid-column:1/-1}
+ .llmModelLine{grid-template-columns:1fr}
+ .llmModelLine p{grid-column:1}
+ .llmModelControls{flex-wrap:wrap}
+ .llmModelControls input{flex:1;min-width:170px!important}
+}

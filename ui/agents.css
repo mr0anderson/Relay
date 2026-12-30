@@ -1,0 +1,208 @@
+/* Agent library */
+.workflowSide{width:clamp(265px,20vw,314px);padding:11px 14px;gap:8px;overflow:auto;scrollbar-width:thin}
+#designList{flex:0 1 auto;min-height:59px;max-height:17vh}
+.design{min-height:55px;padding:7px 9px}
+.design .designMark{width:29px;height:29px}
+.sideCreate{display:flex;gap:7px}
+.sideCreate .primary{flex:1}
+.sideCreate .sideNew{width:40px}
+.sideCreate .sideNew span{display:none}
+.sideFoot{display:flex;justify-content:space-between;margin-top:1px;padding-top:5px;flex-shrink:0}
+.sideFoot button{padding-left:6px}
+.workflowSide #presets{max-height:none;min-height:264px;flex:1;gap:8px;padding:8px 0 0}
+#presets .libHeading{margin:0;padding:0 0 0 5px;gap:9px}
+#presets .libHeading h2{font-size:16px}
+#presets .libHeading button{margin-left:auto}
+.libSize{background:#e2eee9;color:#116958;font-weight:650;font-size:12px;padding:1px 8px;border-radius:20px}
+#agentFilter,#libQuery{padding:7px 10px 7px 34px;border-color:#d6e0e2;font-size:13px;height:36px}
+#agentGroups,#libNav,#libResults{overflow-y:auto;overflow-x:hidden;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3d4d7 transparent;}
+#agentGroups{flex:1;padding-right:2px}
+.libGroup{display:flex;width:100%;padding:5px 5px;gap:8px;background:transparent;font-size:13px;color:#294454;font-weight:580;min-height:35px;border:none;outline-offset:-2px;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.26}
+.libGroup:hover,.agentLine button:first-child:hover{background:#e9f2f2}
+.libGroup.chosen{color:#006357;background:#deefe9}
+.libGroup>svg{width:14px;height:14px;color:#769097}
+.libCount,.libCountLabel{font-size:11.5px;font-weight:520;color:#627986}
+.libCountLabel{padding:4px 6px}
+.categoryIcon,.agentMark{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;color:var(--ink,#176d61);background:var(--tint,#dff3ea)}
+.categoryIcon svg{width:15px;height:15px;stroke-width:1.85}
+.favorites,.tone7,.g6{--ink:#9f5a1b;--tint:#feedd8}
+.recent,.tone4,.g3{--ink:#435d7e;--tint:#e5edf5}
+.custom,.tone0,.g4,.tone5{--ink:#8945a0;--tint:#f5e8fd}
+.g1,.tone2,.g7,.tone8{--ink:#315f9d;--tint:#e2edff}
+.g5,.tone6{--ink:#6847b6;--tint:#eae6ff}
+.g9,.tone10{--ink:#aa5162;--tint:#fbe8e9}
+.g8,.tone9{--ink:#0c7088;--tint:#ddf0f7}
+.agentGroup:nth-child(3),#libNav .libGroup:nth-child(4){margin-bottom:5px}
+.agentGroup:nth-child(4){padding-top:5px;border-top:1px solid var(--border)}
+.agentLine{min-height:32px;display:flex;align-items:center;padding-left:4px;gap:1px}
+.agentLine button:first-child{justify-content:flex-start;flex:1;min-width:0;background:transparent;padding:5px 2px 5px 5px;font-size:12.5px;color:#294355;font-weight:530;min-height:32px;border:none}
+.agentLine button:first-child span:last-child{text-overflow:ellipsis;overflow:hidden}
+.agentLine:hover{background:#e8f3ef;border-radius:6px}
+.agentLine button.icon,.libSub button.icon,.agentTile button.icon{width:25px;height:26px;min-height:26px;padding:4px}
+.agentLine button.icon svg{width:14px;height:14px}
+.agentLine button.icon{color:#69878a}
+.agentLine .quickAdd:hover{color:var(--green)}
+.quickAgents{border-left:1px solid #d4e4e6;padding:2px 0;margin:3px 0 5px 14px}
+.libEmpty{padding:7px 9px;color:var(--muted);font-size:12px;line-height:1.4}
+.sideCreateAgent{min-height:34px;background:#fff;border:1px solid #c9ded8;color:var(--accent);font-size:13px;flex-shrink:0;padding:6px}
+.favBtn[aria-pressed=false]{color:#86a0aa!important}
+.favBtn:hover,.favBtn[aria-pressed=true]{color:#ad6617!important}
+.favBtn[aria-pressed=true] svg{fill:#ffcf61;stroke:#aa6b14}
+.availability{display:inline-flex;align-items:center;gap:6px;color:#5a7180;font-size:12px;font-weight:530;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.availability i{height:7px;width:7px;background:#95a9b5;border-radius:50%;flex:none}
+.availability.ready i{background:#119d71}
+.availability.need i{background:#df9231}
+.agentLine .availability{flex-shrink:0}
+.agentMark{width:34px;height:34px;border-radius:9px}
+button.libGroup:focus-visible,.agentLine button:focus-visible{outline-offset:-2px}
+dialog.libraryDialog{width:min(1110px,95vw);max-height:94vh}
+.libraryDialog .modalHead{border:0;padding-bottom:10px}
+.libraryDialog .modalBody{padding:4px 23px 15px;gap:13px}
+.libBar,.libLegend,.libSub,#libSection{display:flex;align-items:center;gap:12px}
+#libQuery{height:39px;font-size:14px}
+.libGrid{display:grid;grid-template-columns:244px minmax(0,1fr);height:clamp(295px,calc(93dvh - 218px),669px);margin-inline:-23px;border-block:1px solid var(--border);overflow:hidden}
+#libNav{padding:13px;background:#f8fafb;border-right:1px solid var(--border)}
+#libNav .libGroup{padding:7px 8px;min-height:39px}
+.libMain{display:flex;flex-direction:column;min-width:0;min-height:0}
+#libSection{padding:16px 21px 12px;color:var(--text);justify-content:space-between}
+#libSection span{font-size:13px;color:#64808a}
+#libResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px 16px;flex:1;align-content:start}
+.agentTile{min-width:0;display:flex;flex-direction:column;gap:9px;border:1px solid var(--border);border-radius:11px;padding:14px;box-shadow:0 2px 4px #142c3d07}
+.agentTile:hover{border-color:#9acbc1}
+.libName{font-size:15px;min-height:28px;line-height:1.25;color:var(--text);font-weight:650;flex:1;justify-content:flex-start;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:0;background:transparent;border:none}
+.libName:hover{text-decoration:underline;text-underline-offset:3px;background:transparent;color:var(--accent)}
+.modalBody .agentTile p{font-size:13px;line-height:1.45}
+.libSub{margin-top:auto;gap:5px}
+.libSub .availability{min-width:0}
+.libSub button{flex:none}
+.libSub .sm{font-size:13px;color:var(--green);font-weight:640;min-height:30px;padding:4px 11px;background:#e8f6f1;border-color:#cbe4dc}
+.libSub .sm:hover{background:#c9ecdf}
+.libLegend{gap:20px;justify-content:center;flex-wrap:wrap}
+.emptyAgents{grid-column:1/-1;text-align:center;padding:56px 10px}
+.emptyAgents p{margin:10px 0 16px}
+.libText{max-height:31vh;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font-family:inherit;font-size:14px;background:#f4f8f8;border-radius:10px;padding:15px}
+.settingList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;white-space:normal}
+.settingList>div{background:#f0f6f6;border-radius:7px;padding:9px 11px;overflow-wrap:anywhere;font-size:13px}
+.settingList small{display:block;color:#546f79;font-size:12px;margin-bottom:3px}
+.result .settingList{margin-top:11px}
+.detailDialog .modalFoot .ghost,.customDialog .modalFoot .red{margin-right:auto}
+#customText{height:138px}
+.customDialog .modalBody{gap:13px}
+.customDialog .options:has(>label[hidden]+label[hidden]){display:none}
+.customField{display:grid;grid-template-columns:1fr 1.15fr 1.35fr 34px;gap:9px;margin-bottom:7px;align-items:end}
+.customField input:not([type=checkbox]){height:37px;font-size:14px;margin-top:5px}
+.customField label{font-size:13px;min-width:0}
+.customField button{align-self:end;color:var(--red)}
+.setColumn .tabs{gap:16px;flex-wrap:wrap}
+.tabs [data-key=parameters]::after{content:'';margin-left:0;width:5px;height:5px;border-radius:50%;background:#20ad86}
+.tabs [data-key=parameters]{gap:5px}
+.specFields .field{min-width:0}
+.specFields label{display:block;overflow-wrap:anywhere}
+.tile.budget:not(.chosen) .type-mark,.tile.revision:not(.chosen) .type-mark{background:#fce5d2;color:#995416}
+.tile.bundle:not(.chosen) .type-mark{background:#ddf4ec;color:#106d5b}
+@media(max-height:815px){.workflowSide{padding-block:7px;gap:6px}.workflowSide #presets{padding-top:4px;gap:6px}#designList{max-height:13vh;min-height:53px}.sideFoot{padding-top:3px}.libGroup{min-height:31px;padding-block:4px}}
+@media(max-width:1150px){.workflowSide{width:246px;padding-inline:10px}.inspectTop .engineTag{display:none}.libGroup{font-size:12.5px;gap:6px}.setColumn .tabs{gap:11px}.setColumn .tabs button{font-size:12px}.inspectTop [data-act=duplicate] span{display:none}}
+@media(min-width:801px) and (max-width:980px){.workflowSide{width:222px}.actionSet button{padding-inline:6px;font-size:12px}.libGroup{font-size:12px}.libCount{display:none}.setColumn .tabs{gap:9px}.setColumn .tabs button{font-size:11.5px}.inspectTop [data-act=lib-from-step] span{display:none}}
+@media(max-width:930px){#libResults{grid-template-columns:1fr}.libGrid{grid-template-columns:214px minmax(0,1fr)}}
+@media(max-width:690px){.libGrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#libNav{display:flex;overflow-x:auto;padding:6px}#libNav .libGroup{width:auto;white-space:nowrap}#libNav .libGroup:nth-child(4){margin-bottom:0}.libBar .primary span,.inspectTop button span{display:none}.libLegend{gap:4px 11px}.customField{grid-template-columns:1fr 1fr}.settingList{grid-template-columns:1fr}}
+#jumpBox{max-width:min(36%,295px);min-width:0}
+#jumpAgent{height:30px;font-size:12px;padding:4px 8px;background:#ffffffc9;border-color:#cddfdf;color:#2d5960}
+.planWarnings{max-height:140px;overflow:auto;line-height:1.75;padding-top:5px}
+.planner .amber summary{cursor:pointer;font-weight:650}
+.customField label input{font-weight:430}
+#customFields label{display:block}
+@media(min-width:1040px){
+ #libNav{padding-inline:10px}
+ #libNav .libGroup{font-size:12.5px;gap:7px;padding-inline:5px}
+}
+@media(max-width:590px){.canvasFoot .graphStats{display:none}#jumpBox{max-width:45%}}
+
+/* Workflow generation. Leave defaults tucked away until a user needs them. */
+dialog.planner{width:min(642px,94vw);scrollbar-width:thin}
+dialog.planner .modalBody{padding:19px 24px 16px;gap:17px}
+dialog.planner .modalHead,dialog.planner .modalFoot{padding:13px 23px}
+.planner .planBrief .fieldtop{flex-wrap:wrap}
+.planner .planBrief .fieldtop button{margin-right:-6px}
+.planner #planTask{height:clamp(112px,16vh,152px);line-height:1.55;padding:12px 14px;min-height:96px}
+.planner .planning{gap:7px}
+.planner .planModes{background:#eef3f4;gap:4px;border-radius:10px;padding:4px}
+.planner .planModes button{justify-content:center;text-align:center;gap:7px;background:transparent;color:var(--sub);font-weight:550;padding:8px 6px;border:1px solid transparent;box-shadow:none;border-radius:7px;min-height:36px}
+.planner .planModes button:hover{background:#ffffffa8;color:var(--text)}
+.planner .planModes button[aria-pressed=true]{color:var(--green);font-weight:650;background:#fff;border:1px solid #bddbd4;box-shadow:0 1px 3px #25424615}
+.planner .planModes button svg{margin:0;color:currentColor;width:16px;height:16px}
+.planner #planNote{line-height:1.5}
+.planner #planNote:not(.amber){background:none;color:var(--sub);padding:1px 0}
+.planner #planNote.amber{padding:9px 12px}
+.planner .planSettings{border-top:1px solid var(--line)}
+.planner .planDisclosure+.planDisclosure{border-top:1px solid #e6edef}
+.planner .planDisclosure>summary,.planner .planSetup>summary{display:flex;align-items:center;gap:9px;min-height:41px;list-style:none;padding:9px 0;font-size:14px;font-weight:600;cursor:pointer}
+.planner .planDisclosure>summary svg,.planner .planSetup>summary svg{width:16px;height:16px}
+.planner .planDisclosure>summary svg{color:#59707b}
+.planner .planDisclosure>summary small{font-weight:450;margin-left:auto;font-size:12px}
+.planner .planDisclosure.hasChoices>summary small,.planner .planDisclosure>summary:hover{color:var(--green)}
+.planner .planDisclosure[open]>summary svg:last-child,.planner .planSetup[open]>summary svg{transform:rotate(180deg)}
+.planner .planOptional,.planner #planFields{margin:1px 0 12px;padding:12px 14px;background:#f5f8f8;border-radius:9px}
+.planner .planOptional p{font-size:13px;margin:0 0 10px}
+.planner .planOptional .options{gap:10px 19px;padding:2px}
+.planner .planOptional .check{min-width:0;max-width:100%}
+.planner #planFields .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.planner #planFields .field{min-width:0}
+.planner #planFields label{font-size:13px}
+.planner #planFields input,.planner #planFields select{height:39px;font-size:14px;margin-top:5px}
+.planner.planPreview .modalBody{gap:13px}
+.planner .planOverview{gap:4px}
+.planner .planOverview h2{font-size:18px;font-weight:650}
+.planner .planSetup{padding:0 12px}
+.planner .planSetup summary{min-height:37px;font-size:13px}
+.planner .planSetup summary svg{margin-left:auto}
+.planner .planWarnings{margin:0 0 12px;line-height:1.5;overflow-wrap:anywhere;padding:0 5px 0 18px}
+.planner .planWarnings li+li{margin-top:5px}
+.planner .modalBody .draftRows{border:1px solid var(--line);border-radius:11px;gap:0;max-height:clamp(170px,calc(90dvh - 310px),490px);padding:0;overscroll-behavior:contain}
+.planner .draftRows .disclosure{border:none;border-radius:0;flex:none}
+.planner .draftRows .disclosure+.disclosure{border-top:1px solid #e3eaec}
+.planner .draftRows .disclosure summary.entry{background:white;gap:10px;border-radius:0;padding:10px 12px;outline-offset:-3px}
+.planner .draftRows .disclosure summary.entry:hover,.planner .draftRows .disclosure[open] summary.entry{background:#f4faf8}
+.planner .draftRows .disclosure summary.entry b{font-size:14px;line-height:1.4}
+.planner .draftRows .num{font-size:12px;border-radius:8px;background:#e8f4f1}
+.planner .draftRows .sub{display:block;line-height:1.45;margin-top:2px}
+.planner .draftRows .entry>svg{width:16px;color:#627980}
+.planner .draftRows .planRoute{display:flex;align-items:center;gap:5px;color:var(--sub);font-weight:450;font-size:12px;max-width:26%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.planner .draftRows .planRoute svg{width:15px;color:var(--green)}
+.planner .draftRows .disclosure .result{border-top:1px solid #e8eeee;background:#f9fbfb;max-height:none;overflow:visible;padding:13px 16px 16px;line-height:1.55}
+.planner .planCaption{display:block;color:var(--green);font-size:13px;margin-bottom:5px;line-height:1.4}
+.planner .modalBody .planNext{font-size:13px;line-height:1.5}
+@media(max-height:810px){
+ dialog.planner .modalBody{gap:12px;padding-block:14px 11px}
+ dialog.planner .modalHead,dialog.planner .modalFoot{padding-block:10px}
+ .planner #planTask{height:14vh}
+ .planner .modalBody .draftRows{max-height:clamp(170px,calc(90dvh - 285px),430px)}
+}
+@media(max-width:580px){
+ dialog.planner .modalHead,dialog.planner .modalFoot,dialog.planner .modalBody{padding-inline:15px}
+ .planner .planModes button{flex-direction:row;font-size:13px;gap:5px;padding:7px 3px}
+ .planner .planModes button svg,.planner .modalFoot button:not(.primary) svg{display:none}
+ .planner .planDisclosure>summary{gap:6px;font-size:13px}
+ .planner .planDisclosure>summary small{font-size:11px}
+ .planner #planFields .grid{grid-template-columns:1fr}
+ .planner .draftRows .disclosure summary.entry{padding:9px;gap:7px}
+ .planner .draftRows .planRoute{max-width:24%;font-size:11px}
+ .planner .draftRows .planRoute svg{display:none}
+}
+
+/* Dragging an agent from the library keeps the canvas layout stable. */
+#agentGroups [data-act="preset"][draggable=true]{cursor:grab;user-select:none}
+#agentGroups [data-act="preset"][draggable=true]:active{cursor:grabbing}
+#agentGroups [data-act="preset"].dragSource{background:#d6eee7;color:#00584f;box-shadow:inset 0 0 0 1px #8ecbbd}
+#agentGroups .quickRoles small{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.quickRoles .dragTip{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:450;color:#526b76}
+.quickRoles .dragTip svg{width:14px;height:14px}
+.graphPane.draggingPreset .viewport{background-color:#ecf7f4;outline:2px dashed #69a89e;outline-offset:-3px}
+.graphPane.draggingPreset .viewport.presetTarget{background-color:#ddf3ec;outline-color:var(--green)}
+.graphPane.draggingPreset .tile.presetTarget .card{outline:4px solid #0da785;outline-offset:3px;box-shadow:0 0 0 10px #50cfac4a}
+.graphPane.draggingPreset .tile:not(.chosen).presetTarget .card{background:#f2fffc;border-color:#087a6b}
+.graphPane.draggingPreset .edge-hit{stroke-width:24px;vector-effect:non-scaling-stroke}
+.graphPane.draggingPreset .edge.presetTarget .edge-line{stroke:#007262;stroke-width:4px;stroke-dasharray:none;vector-effect:non-scaling-stroke}
+.graphPane.draggingPreset .edge.presetTarget .edge-hit{stroke:#62ceb958;stroke-width:13px}
+.graphPane.draggingPreset .canvasFoot>:not(.presetDropHint),.graphPane.draggingPreset .linkmode{visibility:hidden}
+.graphPane.draggingPreset .canvasFoot{position:relative}
+.graphPane.draggingPreset .presetDropHint{position:absolute;inset:auto 10px;color:#0a665a;font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;padding:5px 12px;border-radius:8px;background:#d8f1ea;pointer-events:none}

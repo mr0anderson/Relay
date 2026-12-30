@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "7fbd4ce6-7a29-4bf7-981c-fab94494b9ed",
+  "title": "Blender starter · Desk lamp",
+  "goal": "Create a small adjustable desk lamp with a round base, two jointed brass arms and a cream bell-shaped shade. Deliver an editable scene and a GLB model.",
+  "steps": [
+    {
+      "blender": true,
+      "id": "139d1a5d-bedc-440b-a603-9a4db81f854f",
+      "name": "Blender specialist",
+      "engine": "codex",
+      "preset": "blender",
+      "requires": "Blender",
+      "fields": [
+        {
+          "key": "taskType",
+          "label": "Blender task",
+          "value": "Model asset",
+          "options": [
+            "Build environment",
+            "Model asset",
+            "Assemble scene",
+            "Animate",
+            "Render"
+          ]
+        },
+        {
+          "key": "outputFormat",
+          "label": "Output format",
+          "value": "GLB",
+          "options": [
+            "BLEND",
+            "GLB",
+            "FBX",
+            "PNG sequence",
+            "OpenEXR sequence",
+            "MP4"
+          ]
+        },
+        {
+          "key": "renderer",
+          "label": "Renderer",
+          "value": "Cycles",
+          "options": [
+            "Cycles",
+            "EEVEE",
+            "Workbench"
+          ]
+        },
+        {
+          "key": "resolution",
+          "label": "Render resolution",
+          "value": "1280 × 720",
+          "options": [
+            "1920 × 1080",
+            "1280 × 720",
+            "2560 × 1440",
+            "3840 × 2160",
+            "5120 × 2880"
+          ]
+        },
+        {
+          "key": "workingDirectory",
+          "label": "Relative output subfolder",
+          "value": "blender"
+        }
+      ],
+      "instructions": "Create the product in a new scene. Use named parts and consistent scale. Use procedural geometry, warm white ceramic and brushed brass materials. Add a camera and soft studio lights. Leave saving and GLB export to Relay.",
+      "model": "",
+      "effort": "",
+      "when": "always",
+      "match": "",
+      "source": "all",
+      "inputs": [],
+      "parents": [],
+      "join": "settled",
+      "x": null,
+      "y": null,
+      "web": false,
+      "pause": false,
+      "write": false,
+      "config": false,
+      "shareFiles": false,
+      "tools": [],
+      "maxTokens": 16384
+    }
+  ]
+}
